@@ -1,0 +1,15 @@
+F:\Document\Arduino_prj\CodingInspire\other\manifold_rack
+这是一个之前的网页配置工具的例子  可以用来了解web 串口与我模块同步的机制 并且也可以参考一些ui设计的元素 包括web程序的使用框架也可以参考复用
+
+F:\Document\Arduino_prj\CodingInspire\other\cv2midi_companion
+这是cv2midi eurorack模块的web版配置软件目标路径 需要你在此实现
+ui风格可以参考manifold_rack
+
+F:\Document\Arduino_prj\Eurorack_PGM\Python\Coding_Inspire_CV2MIDI_Helper
+这是一个之前的python版本的cv2midi eurorack模块的助手工具 可以用来了解cv2midi eurorack模块的配置参数 以及之前的串口通信细节
+由于模块合成器使用用户都是小白 所以几乎每一步 我都有编写详细的操作提示
+你的新版web版配置软件也需要参考这些操作提示 并且需要在ui中显示这些操作提示
+之前的py程序基本上测试成功的 整个流程都是通的，所以现在 你得优先把功能完整复用过来
+
+F:\Document\Arduino_prj\Eurorack_PGM\Arduino_Nano\CV2MIDI\CV2Midi_v2.2
+这是一个之前的arduino版本的cv2midi eurorack模块的助手工具 可以用来了解cv2midi eurorack模块的配置参数 以及之前的串口通信细节
