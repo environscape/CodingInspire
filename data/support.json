@@ -199,14 +199,14 @@
       },
       {
         "id": "3",
-        "title": "CV2MIDI Helper",
-        "title_en": "CV2MIDI Helper",
-        "title_jp": "CV2MIDI Helper",
-        "description": "CV2MIDI 映射配置工具",
-        "description_en": "CV2MIDI mapping configuration tool",
-        "description_jp": "CV2MIDI マッピング設定ツール",
-        "fileType": "zip",
-        "url": "support/tools/CV2MIDIHelper_v1.0.zip"
+        "title": "CV2MIDI 在线配置助手",
+        "title_en": "CV2MIDI Online Config Helper",
+        "title_jp": "CV2MIDI オンライン設定ヘルパー",
+        "description": "在线版 CV2MIDI 映射编辑器：调整 4 套预设 × 8 路 CV 的 MIDI 通道、消息类型与参数，通过浏览器串口与模块双向同步配置，支持音符组多复音设置。需 Chrome 或 Edge 浏览器，且 CV2MIDI 固件需为 v2.2。",
+        "description_en": "Online CV2MIDI mapping editor: edit the MIDI channel, message type and parameter of 8 CV inputs across 4 presets, sync the configuration with the Eurorack over browser serial in both directions, and use note groups for polyphony. Requires Chrome or Edge and CV2MIDI firmware v2.2.",
+        "description_jp": "オンライン版 CV2MIDI マッピングエディター：4 プリセット × 8 CV の MIDI チャンネル・メッセージタイプ・パラメータを編集し、ブラウザのシリアル接続でモジュールと設定を双方向同期。音符グループによるポリフォニー設定に対応。Chrome または Edge、および CV2MIDI ファームウェア v2.2 が必要です。",
+        "url": "other/cv2midi_companion/index.html",
+        "isExternal": true
       }
     ],
     "guides": [
