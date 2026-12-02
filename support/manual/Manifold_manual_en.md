@@ -3,6 +3,10 @@
 <center><H1>Manifold Integrated Digital Modulator User Manual</H1></center>
 <center>Software Version v1.10 — Document updated 2026-08-14</center>
 
+**v1.10 Update Notes:**
+1. New global **Setting** view (press P1 "set" in the preset view) with four global options: **Qunt Scale** (quantizer VOCT output calibration), **Def Router1 / Def Router2** (default In1/In2 routing on initialization), and **Boot Select** (preset auto-loaded on boot). See Section 14.
+2. New **TIMER** module: after initialization, the first module defaults to TIMER. It outputs 16th-note clock pulses at the set BPM, with Gate start/stop, RST reset, and manual State control. See Section 17 of Chapter 3.
+
 
 ## 1. Quick Start
 

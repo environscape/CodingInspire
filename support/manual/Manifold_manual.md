@@ -2,6 +2,10 @@
 <center><H1>Manifold集成式数字调制器 用户手册</H1></center>
 <center>软件版本 v1.10 文档更新日期 2026-08-14</center>
 
+**v1.10 更新说明：**
+1. 新增 Setting 全局设置界面（在预设界面单击P1"set"进入），包含四项全局设置：**Qunt Scale**（量化器VOCT输出校准倍率）、**Def Router1 / Def Router2**（初始化时In1/In2的默认路由）、**Boot Select**（开机自动加载的预设）。详见本手册第14节。
+2. 新增 **TIMER 节拍器**模块：初始化后第一个模块默认为 TIMER，可按设定BPM持续输出十六分音符时钟脉冲，支持Gate电平启停、RST复位与手动State控制。详见本手册第三章第17节。
+
 
 ## 一、快速入门
 
