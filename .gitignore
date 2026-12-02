@@ -1,2 +1,4 @@
 # Local Trae notes and specs
 .trae/
+.trae-html-share-packages/
+.screenshots/
