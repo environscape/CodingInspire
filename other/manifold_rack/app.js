@@ -587,11 +587,11 @@ const App = {
       localStorage.setItem('manifold_lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     },
-    // 格式化预设下拉框显示: "01 Bassline"
+    // 格式化预设下拉框显示: "01 Bassline"（序号统一放前面）
     formatPresetLabel(p) {
       const id = p._importedId || (this.presets.indexOf(p) + 1);
       const num = id < 10 ? '0' + id : '' + id;
-      const name = p.preset_name || p.factory_name || 'User';
+      const name = p.preset_name && p.preset_name !== 'User' ? p.preset_name : 'User';
       return num + ' ' + name;
     },
     // 名称输入框：实时校验字符集，非法字符直接过滤
@@ -803,9 +803,12 @@ const App = {
       finally { reader.releaseLock(); }
     },
     handleIncomingLine(line) {
+      console.log('[SERIAL] raw line:', line);
       if (!line.startsWith('ManifoldHelper=')) return;
       const rest = line.slice('ManifoldHelper='.length);
+      console.log('[SERIAL] rest:', rest);
       if (rest === 'done') {
+        console.log('[SERIAL] done, presets count:', this.presets.length);
         this.clearFetchTimeout();
         this.hideProgress();
         // 按槽位 ID 排序（_importedId 1-16），不再按名称字母序
@@ -824,12 +827,14 @@ const App = {
       const jsonStr = rest.slice(eq2 + 1);
       try {
         const obj = JSON.parse(jsonStr);
+        console.log('[SERIAL] parsed obj:', obj);
         // 槽位 ID（1-based），固件通过 ManifoldHelper=N= 发送
         obj._importedId = +idStr;
         // 名称：优先用 preset_name，fallback 到 factory_name
         if (!obj.preset_name) obj.preset_name = obj.factory_name || '';
         // factory_name 降级为兼容字段（旧数据/旧客户端用）
         if (!obj.factory_name) obj.factory_name = obj.preset_name || `preset_0${idStr}`;
+        console.log('[SERIAL] final:', { id: obj._importedId, preset_name: obj.preset_name, factory_name: obj.factory_name });
         // 按 _importedId 匹配替换（不再按名称去重）
         const existing = this.presets.findIndex(p => p._importedId === obj._importedId);
         if (existing >= 0) this.presets.splice(existing, 1, obj);
