@@ -117,7 +117,7 @@ function createDefaultPresets() {
         output: i % 2 === 0 ? (i / 2 + 1) : 0
       });
     }
-    presets.push({ factory_name: factoryName, data });
+    presets.push({ factory_name: factoryName, preset_name: 'User', _importedId: p, data });
   }
   return presets;
 }
@@ -345,9 +345,16 @@ const App = {
 
         <div class="preset-group">
           <span class="label">{{ L.preset }}</span>
+          <input
+            v-model="presetNameInput"
+            class="preset-name-input"
+            maxlength="12"
+            placeholder="Name"
+            @input="onPresetNameInput"
+          />
           <select v-model="currentPresetIndex">
             <option v-for="(p, i) in presets" :key="i" :value="i">
-              {{ p.factory_name }}{{ dirty[i] ? ' *' : '' }}
+              {{ formatPresetLabel(p) }}{{ dirty[i] ? ' *' : '' }}
             </option>
           </select>
           <button :disabled="!dirty[currentPresetIndex]" @click="undoCurrent">{{ L.undo }}</button>
@@ -446,6 +453,7 @@ const App = {
       baseline: [],
       dirty: Array(16).fill(false),   // 每组预设是否与基准快照不同
       currentPresetIndex: 0,
+      presetNameInput: '',   // 当前预设名称输入框内容
       isConnected: false,
       serialPort: null,
       serialReader: null,
@@ -516,7 +524,9 @@ const App = {
   watch: {
     wireDefs() { this.rebuildWires(); },
     currentPresetIndex() {
-      this.showToast(this.L.toSwitched(this.presets[this.currentPresetIndex]?.factory_name));
+      const p = this.presets[this.currentPresetIndex];
+      this.presetNameInput = p ? (p.preset_name || p.factory_name || '') : '';
+      this.showToast(this.L.toSwitched(this.presetNameInput));
       this.rebuildWires();
     }
   },
@@ -533,6 +543,9 @@ const App = {
             : obj.presets.map(p => JSON.stringify(p.data));
           this.dirty = this.presets.map((p, i) => JSON.stringify(p.data) !== this.baseline[i]);
           this.currentPresetIndex = obj.currentPresetIndex || 0;
+          // 同步名称输入框
+          const cur = this.presets[this.currentPresetIndex];
+          this.presetNameInput = cur ? (cur.preset_name || cur.factory_name || '') : '';
           this.showToast(this.L.toRestored);
         } else {
           localStorage.removeItem('manifold_presets');
@@ -573,6 +586,31 @@ const App = {
       this.langMenu = false;
       localStorage.setItem('manifold_lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    },
+    // 格式化预设下拉框显示: "01 Bassline"
+    formatPresetLabel(p) {
+      const id = p._importedId || (this.presets.indexOf(p) + 1);
+      const num = id < 10 ? '0' + id : '' + id;
+      const name = p.preset_name || p.factory_name || 'User';
+      return num + ' ' + name;
+    },
+    // 名称输入框：实时校验字符集，非法字符直接过滤
+    onPresetNameInput(e) {
+      // 允许: A-Z a-z . _ - 空格
+      const valid = /^[A-Za-z._\- ]*$/;
+      let v = this.presetNameInput;
+      // 过滤非法字符
+      v = v.split('').filter(ch => valid.test(ch)).join('');
+      // 截断到 12 字符
+      if (v.length > 12) v = v.slice(0, 12);
+      this.presetNameInput = v;
+      // 同步到当前预设
+      const preset = this.presets[this.currentPresetIndex];
+      if (preset) {
+        preset.preset_name = v;
+        preset.factory_name = v;
+        this.saveLocal();
+      }
     },
     // ==== 模块数据更新 ====
     updateModule(index, newModule) {
@@ -770,7 +808,8 @@ const App = {
       if (rest === 'done') {
         this.clearFetchTimeout();
         this.hideProgress();
-        this.presets.sort((a, b) => a.factory_name.localeCompare(b.factory_name));
+        // 按槽位 ID 排序（_importedId 1-16），不再按名称字母序
+        this.presets.sort((a, b) => (a._importedId || 0) - (b._importedId || 0));
         this.currentPresetIndex = 0;
         // 刚从模块拉下来的数据 = 与模块一致, 重建基准
         this.resetBaseline();
@@ -785,10 +824,14 @@ const App = {
       const jsonStr = rest.slice(eq2 + 1);
       try {
         const obj = JSON.parse(jsonStr);
-        obj.factory_name = obj.factory_name || (`preset_0${idStr}`);
+        // 槽位 ID（1-based），固件通过 ManifoldHelper=N= 发送
         obj._importedId = +idStr;
-        // 替换已有或新增
-        const existing = this.presets.findIndex(p => p.factory_name === obj.factory_name);
+        // 名称：优先用 preset_name，fallback 到 factory_name
+        if (!obj.preset_name) obj.preset_name = obj.factory_name || '';
+        // factory_name 降级为兼容字段（旧数据/旧客户端用）
+        if (!obj.factory_name) obj.factory_name = obj.preset_name || `preset_0${idStr}`;
+        // 按 _importedId 匹配替换（不再按名称去重）
+        const existing = this.presets.findIndex(p => p._importedId === obj._importedId);
         if (existing >= 0) this.presets.splice(existing, 1, obj);
         else this.presets.push(obj);
         // 进度弹窗: 收到一组就更新一次, 并重置超时监控
@@ -822,10 +865,11 @@ const App = {
       this.showProgress(this.L.uploadProgress(0), 0);
       for (let i = 0; i < total; i++) {
         const preset = this.presets[i];
-        const idMatch = preset.factory_name.match(/(\d+)/);
-        const id = idMatch ? parseInt(idMatch[1]) : i + 1;
+        // 槽位 ID：优先用 _importedId（拉取时存的），fallback 到数组索引
+        const id = preset._importedId || (i + 1);
         const jsonStr = JSON.stringify({
-          factory_name: preset.factory_name,
+          factory_name: preset.preset_name || preset.factory_name,
+          preset_name: preset.preset_name || preset.factory_name,
           data: preset.data
         });
         await this.sendLine(`ManifoldSync=${id}=${jsonStr}`);
