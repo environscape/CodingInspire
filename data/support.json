@@ -172,6 +172,21 @@
         "fileType": ".uf2",
         "url": "support/firmware/Quantizer_v1.0.uf2",
         "version": "v1.0"
+      },
+      {
+        "id": "6",
+        "productName": "CV2MIDI",
+        "title": "CV2MIDI 固件",
+        "title_en": "CV2MIDI Firmware",
+        "title_jp": "CV2MIDI ファームウェア",
+        "description": "CV2MIDI 最新固件更新（配合在线配置助手使用）",
+        "description_en": "Latest firmware update for CV2MIDI (pair with the online config helper)",
+        "description_jp": "CV2MIDI の最新ファームウェア（オンライン設定ヘルパーと併用）",
+        "fileType": ".hex (配合xLoader上传)",
+        "fileType_en": ".hex (use xLoader to upload)",
+        "fileType_jp": ".hex（xLoader でアップロード）",
+        "url": "support/firmware/CV2Midi_v2.2.ino.hex",
+        "version": "v2.2"
       }
     ],
     "tools": [
