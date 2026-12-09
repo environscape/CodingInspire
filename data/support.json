@@ -126,8 +126,8 @@
         "fileType": ".hex (配合xLoader上传)",
         "fileType_en": ".hex (use xLoader to upload)",
         "fileType_jp": ".hex（xLoader でアップロード）",
-        "url": "support/firmware/VFAM_v2.0_atmega168.hex",
-        "version": "v2.0"
+        "url": "support/firmware/VFAM_v2.1_atmega168.hex",
+        "version": "v2.1"
       },
       {
         "id": "3",
