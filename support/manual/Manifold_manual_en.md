@@ -10,19 +10,14 @@
 
 **v1.2 Update Notes (2026-12-10):**
 
-1. New modules:
-
-   - **CMP Compare**: analog voltage comparator
-   - **Gate Delay**: gate & delay module
-   - **RndSkip**: evolved random module with mutat / skip / div modes and fill length control
-   - **FOLD** (renamed from OVERFL): more wave-shaping algorithms added
-
-2. New features:
-
-   - **I2C Expander**: external extension keys — four non-conflicting decorative keys triggering Select / Random Params / Random Routing / Random Type
-   - **Manifold_Rack PC Sync Assistant**: bidirectional preset sync over USB, with on-screen status
-   - **Preset Naming**: 16 user presets support custom names
-   - **RANDOM Hold mode added**: on a rising edge, outputs a high pulse of random length (max 2 s); Pct controls the length distribution
+1. **CMP Compare**: analog voltage comparator
+2. **Gate Delay**: gate & delay module
+3. **RndSkip**: evolved random module with mutat / skip / div modes and fill length control
+4. **FOLD** (renamed from OVERFL): more wave-shaping algorithms added
+5. **I2C Expander**: external extension keys — four non-conflicting decorative keys triggering Select / Random Params / Random Routing / Random Type
+6. **Manifold_Rack PC Sync Assistant**: bidirectional preset sync over USB, with on-screen status
+7. **Preset Naming**: 16 user presets support custom names
+8. **RANDOM Hold mode added**: on a rising edge, outputs a high pulse of random length (max 2 s); Pct controls the length distribution
 
 
 ## 1. Quick Start
