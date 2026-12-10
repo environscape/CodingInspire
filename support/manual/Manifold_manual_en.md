@@ -17,6 +17,7 @@
    - **I2C Expander**: external extension keys — four non-conflicting decorative keys triggering Select / Random Params / Random Routing / Random Type
    - **Manifold_Rack PC Sync Assistant**: bidirectional preset sync over USB, with on-screen status
    - **Preset Naming**: 16 user presets support custom names
+   - **RANDOM Hold mode added**: on a rising edge, outputs a high pulse of random length (max 2 s); Pct controls the length distribution
 
 
 ## 1. Quick Start
@@ -335,7 +336,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 ### 6. RANDOM Random
 
-**A random module offering probability gating, random CV, random square-wave bursts, and random noise — each mode with an amount control**
+**A random module offering probability gating, random CV, random-length pulses, random square-wave bursts, and random noise — each mode with an amount control**
 
 ##### Routing
 
@@ -345,12 +346,13 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 ##### Parameters
 
 **---**:  
-**Prob/Amt**: Prob — probability; Amt — variation amount  
-**Mode**: Four modes:  
-1.Gate — on a rising edge, outputs high with a probability set by Prob; on a falling edge, the output immediately goes low  
+**Pct/Amt**: Pct — probability or pulse-length distribution; Amt — variation amount  
+**Mode**: Five modes:  
+1.Gate — on a rising edge, outputs high with a probability set by Pct; on a falling edge, the output immediately goes low  
 2.RndCV — on a rising edge, outputs a random level and holds it until the next trigger; Amt controls how wildly the level varies  
-3.Bin — on a rising edge, outputs a square wave at a random 0.1-16 Hz frequency and holds it until the next trigger; Amt controls how wildly the frequency varies  
-4.Noise — ignores all inputs and outputs random values continuously; Amt controls how wildly the values vary  
+3.Hold — on a rising edge, outputs a high pulse of random length (max 2 seconds), then goes low automatically; Pct controls the length distribution, more to the right = more uniform, more to the left = biased toward short pulses; a new rising edge restarts timing but keeps the level  
+4.Bin — on a rising edge, outputs a square wave at a random 0.1-16 Hz frequency and holds it until the next trigger; Amt controls how wildly the frequency varies  
+5.Noise — ignores all inputs and outputs random values continuously; Amt controls how wildly the values vary  
 
 ### 7. Delay Gate Delay
 
@@ -565,7 +567,37 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 (More internal module types will keep arriving — stay tuned)
 
-## 4. Technical Specifications
+## 4. Expansion Devices and PC Sync
+
+### 1. I2C Expander
+
+Manifold supports external expansion devices over I2C, sharing the same I2C bus as the screen. Currently supported:
+
+###### Expand Button
+
+A 4×4 matrix keypad expansion board (PCF8574). Keys can be pressed in any combination without conflict. Their functions are:
+
+- **Select**: quickly jump to / select a module
+- **Random Params**: randomize the current module's parameters
+- **Random Routing**: randomize the current module's input / output routing
+- **Random Type**: randomize the current module's type
+
+> The expansion board is optional; the module works normally without it.
+
+###### More Expansion Devices
+
+More expansion devices are coming soon.
+
+### 2. PC Sync Assistant (Manifold_Rack)
+
+Once connected to a PC over USB, the companion Manifold_Rack assistant app can sync presets bidirectionally with Manifold (**note: enter the Preset View first — sync only starts effectively from there**):
+
+- **Online version**: https://environscape.github.io/CodingInspire/other/manifold_rack
+- **Upload (device → PC)**: export all 16 user presets from Manifold for backup on the PC
+- **Download (PC → device)**: send presets edited on the PC back to a chosen slot in Manifold
+- During sync, the Manifold screen shows a status indicator and returns to the preset view when done
+
+## 5. Technical Specifications
 
 ### 1. Dimensions
 
@@ -604,34 +636,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 | Resolution   | 12-bit            |
 | Input level range | 0-10V         |
 
-### 6. Expansion: I2C Expander
-
-Manifold supports external expansion devices over I2C, sharing the same I2C bus as the screen. Currently supported:
-
-###### Expand Button
-
-A 4×4 matrix keypad expansion board (PCF8574). Keys can be pressed in any combination without conflict. Their functions are:
-
-- **Select**: quickly jump to / select a module
-- **Random Params**: randomize the current module's parameters
-- **Random Routing**: randomize the current module's input / output routing
-- **Random Type**: randomize the current module's type
-
-> The expansion board is optional; the module works normally without it.
-
-###### More Expansion Devices
-
-More expansion devices are coming soon.
-
-### 7. PC Sync Assistant (Manifold_Rack)
-
-Once connected to a PC over USB, the companion Manifold_Rack assistant app can sync presets bidirectionally with Manifold (**note: enter the Preset View first — sync only starts effectively from there**):
-
-- **Upload (device → PC)**: export all 16 user presets from Manifold for backup on the PC
-- **Download (PC → device)**: send presets edited on the PC back to a chosen slot in Manifold
-- During sync, the Manifold screen shows a status indicator and returns to the preset view when done
-
-## 5. Firmware Update
+## 6. Firmware Update
 
 <figure>
 <img src="../img/PICO-UF2_Update.jpeg" alt="Firmware update" width="480" height="240">
