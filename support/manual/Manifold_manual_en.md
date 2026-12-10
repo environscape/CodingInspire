@@ -4,16 +4,21 @@
 <center>Firmware Version v1.2</center>
 
 **v1.10 Update Notes (2026-08-14):**
+
 1. New global **Setting** view (press P1 "set" in the preset view) with four global options: **Qunt Scale** (quantizer VOCT output calibration), **Def Router1 / Def Router2** (default In1/In2 routing on initialization), and **Boot Select** (preset auto-loaded on boot). See Section 14.
 2. New **TIMER** module: after initialization, the first module defaults to TIMER. It outputs 16th-note clock pulses at the set BPM, with Gate start/stop, RST reset, and manual State control. See Section 17 of Chapter 3.
 
 **v1.2 Update Notes (2026-12-10):**
+
 1. New modules:
+
    - **CMP Compare**: analog voltage comparator
    - **Gate Delay**: gate & delay module
    - **RndSkip**: evolved random module with mutat / skip / div modes and fill length control
    - **FOLD** (renamed from OVERFL): more wave-shaping algorithms added
+
 2. New features:
+
    - **I2C Expander**: external extension keys — four non-conflicting decorative keys triggering Select / Random Params / Random Routing / Random Type
    - **Manifold_Rack PC Sync Assistant**: bidirectional preset sync over USB, with on-screen status
    - **Preset Naming**: 16 user presets support custom names
@@ -214,6 +219,7 @@ The Settings View is used to adjust Manifold's global parameters. These are inde
 
 ###### Layout and Operation   
 The Settings View looks like the Preset view: settings are shown as a list in the center of the screen, the currently selected item is highlighted in inverse video, and the items above and below are also visible for quick browsing.  
+
 - Turn the <> knob to scroll up and down and select the setting you want to adjust.  
 - Turn P3 to change the selected setting's value. For numeric parameters (e.g. Qunt Scale), P3 adjusts in small steps for precision; for list parameters (e.g. Def Router), P3 cycles through the options.  
 - P1 and P2 do not modify values in this view; P2 is used to save and exit (see below).  
@@ -257,22 +263,22 @@ You can switch between modules at any time with the <> knob. When you are on a m
 
 ### 1. LFO Low-Frequency Oscillator
 
-**A basic low-frequency oscillator with a range of 0.1-20 Hz and five selectable waveforms**
+**A basic low-frequency oscillator with a range of 0.1-20 Hz and five selectable waveforms**  
 
 ##### Routing
 
 **RST**: A high level on this input syncs/resets the LFO's phase  
-**Freq**: The input level controls the oscillator's frequency
+**Freq**: The input level controls the oscillator's frequency  
 
 ##### Parameters
 
 **Freq**: LFO frequency, 0.1 Hz-20 Hz  
 **Phase**: Phase 0-360°; when reset, oscillation restarts from this phase  
-**Type**: Waveform type: sine, triangle, square, falling sawtooth, rising sawtooth
+**Type**: Waveform type: sine, triangle, square, falling sawtooth, rising sawtooth  
 
 ### 2. ASR Envelope Generator
 
-**A classic envelope generator whose Decay and Release can be voltage-controlled**
+**A classic envelope generator whose Decay and Release can be voltage-controlled**  
 
 ##### Routing
 
@@ -287,7 +293,7 @@ You can switch between modules at any time with the <> knob. When you are on a m
 
 ### 3. CLKDIV Clock Divider
 
-**A clock divider. You can select any division value from 1 to 16, or use powers of two**
+**A clock divider. You can select any division value from 1 to 16, or use powers of two**  
 
 ##### Routing
 
@@ -298,16 +304,16 @@ You can switch between modules at any time with the <> knob. When you are on a m
 
 **---**:  
 **Mode**: Division mode — any value from 0-16, or powers of two  
-**Divide**: Division value — any value from 0-16, or powers of two
+**Divide**: Division value — any value from 0-16, or powers of two  
 
 ### 4. Logic
 
-**This module provides four logic gate functions**
+**This module provides four logic gate functions**  
 
 ##### Routing
 
 **In1**: Any input; for logic evaluation, levels above 2.5V count as True and below as False  
-**In2**: Any input; evaluated against the same 2.5V True/False threshold
+**In2**: Any input; evaluated against the same 2.5V True/False threshold  
 
 ##### Parameters
 
@@ -321,22 +327,22 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 ### 5. SNH (S&H) Sample and Hold
 
-**A sample & hold module: a Trig signal captures the current level, which is then held at the output until the next Trig; it also integrates a smoother and a jitter stage**
+**A sample & hold module: a Trig signal captures the current level, which is then held at the output until the next Trig; it also integrates a smoother and a jitter stage**  
 
 ##### Routing
 
 **Trig**: A rising edge triggers sampling of the Sign voltage. When SNH (Param1) is Off, this signal has no effect  
-**Sign**: The voltage input
+**Sign**: The voltage input  
 
 ##### Parameters
 
 **Clk**: On — enable sample & hold; In1's value is captured and held on In2's rising edge. Off — disable; In1's signal passes through directly  
 **Smooth**: Smoothing amount; when non-zero, smooths the sampled (or direct In1) signal; 0 = no smoothing  
-**Jitter**: Glitch amount; when non-zero, jitters the signal whether or not it was smoothed; 0 = no jitter
+**Jitter**: Glitch amount; when non-zero, jitters the signal whether or not it was smoothed; 0 = no jitter  
 
 ### 6. RANDOM Random
 
-**A random module offering probability gating, random CV, random-length pulses, random square-wave bursts, and random noise — each mode with an amount control**
+**A random module offering probability gating, random CV, random-length pulses, random square-wave bursts, and random noise — each mode with an amount control**  
 
 ##### Routing
 
@@ -356,52 +362,52 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 ### 7. Delay Gate Delay
 
-**A trigger-delay module (not an audio delay effect): on a rising edge at In1, it waits a set time, then outputs fixed-width high pulses, optionally repeating N times with linearly decaying amplitude (last pulse fixed at 20%). Scheduled sequences are not cancelled by new triggers; up to 8 triggers can be tracked simultaneously**
+**A trigger-delay module (not an audio delay effect): on a rising edge at In1, it waits a set time, then outputs fixed-width high pulses, optionally repeating N times with linearly decaying amplitude (last pulse fixed at 20%). Scheduled sequences are not cancelled by new triggers; up to 8 triggers can be tracked simultaneously**  
 
 ##### Routing
 
 **Trig**: A rising edge on this input triggers the delay sequence  
-**CV**: A level input added to the delay amount
+**CV**: A level input added to the delay amount  
 
 ##### Parameters
 
 **Repeats**: Repeat count, 1-10 — first pulse at 100% amplitude, last pulse fixed at 20%  
 **Delay**: In Free mode, delay time 10ms-5s; in Sync mode, input-period multiplier (11 steps from 1/3 to 2x)  
-**Mode**: Free — free delay time; Sync — locked to the input signal period
+**Mode**: Free — free delay time; Sync — locked to the input signal period  
 
 ### 8. GENSEQ Generative CV Sequencer
 
-**A generative CV sequencer that builds a sequence from the minimum level / maximum level / step count; changing a range parameter regenerates the sequence**
+**A generative CV sequencer that builds a sequence from the minimum level / maximum level / step count; changing a range parameter regenerates the sequence**  
 
 ##### Routing
 
 **CLK**: On a rising edge above 2.5V, the sequencer advances one step  
-**RST**: On a rising edge above 2.5V, the playhead position resets
+**RST**: On a rising edge above 2.5V, the playhead position resets  
 
 ##### Parameters
 
 **Min RG**: Minimum level of the generated CV sequence  
 **Max RG**: Maximum level of the generated CV sequence  
-**Steps**: Total steps of the sequence, 1-16
+**Steps**: Total steps of the sequence, 1-16  
 
 ### 9. Eucld Euclidean Sequencer
 
-**A Euclidean rhythm sequencer**
+**A Euclidean rhythm sequencer**  
 
 ##### Routing
 
 **CLK**: On a rising edge above 2.5V, the sequencer advances one step; on a falling edge, the output returns to low. You can therefore use the clock's gate length to make the Euclidean sequence output long gates or short trigs  
-**RST**: On a rising edge above 2.5V, the playhead position resets
+**RST**: On a rising edge above 2.5V, the playhead position resets  
 
 ##### Parameters
 
 **Shift**: Rotation offset within the Euclidean pattern  
-**Active**: Number of active (triggering) steps in the pattern, range 0-Steps (0 = no triggers)
+**Active**: Number of active (triggering) steps in the pattern, range 0-Steps (0 = no triggers)  
 **Steps**: Total steps of the pattern, 2-16  
 
 ### 10. RNDSKP Random-Skip Sequencer
 
-**A random sequencer integrating clock division, fill patterns, random generation, mutation, and skip — switch between 7 modes via P3**
+**A random sequencer integrating clock division, fill patterns, random generation, mutation, and skip — switch between 7 modes via P3**  
 
 ##### Routing
 
@@ -412,86 +418,86 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 **Len**: In FILL modes, controls the sequence length (even 4-16 / odd 5-15)  
 **Amount**: Meaning depends on the mode — division ratio / number of high steps / sequence length / mutation mark count / skip probability  
-**Mode**: 7 modes — CLKDIV: clock division; FILL8: even-length fill; FILL7: odd-length fill; POW2: random generation with 2^n lengths; ANY: random generation with any length; MUTAT: 16-step mutation; SKIP: random skip
+**Mode**: 7 modes — CLKDIV: clock division; FILL8: even-length fill; FILL7: odd-length fill; POW2: random generation with 2^n lengths; ANY: random generation with any length; MUTAT: 16-step mutation; SKIP: random skip  
 
 ### 11. Beati Binary Rhythm Sequencer
 
-**(Experimental) This module generates a rhythm from the binary bits of the P1 and P2 parameters; the step count is also adjustable**
+**(Experimental) This module generates a rhythm from the binary bits of the P1 and P2 parameters; the step count is also adjustable**  
 
 ##### Routing
 
 **CLK**: On a rising edge above 2.5V, the sequencer advances one step; on a falling edge, the output returns to low. You can therefore use the clock's gate length to make the sequence output long gates or short trigs  
-**RST**: On a rising edge above 2.5V, the playhead position resets
+**RST**: On a rising edge above 2.5V, the playhead position resets  
 
 ##### Parameters
 
 **P1**: Rhythm pattern parameter 1  
-**P2**: Rhythm pattern parameter 2
+**P2**: Rhythm pattern parameter 2  
 **Steps**: Total steps of the sequence, 1-16  
 
 ### 12. ARP Arpeggiator
 
-**An arpeggiator module**
+**An arpeggiator module**  
 
 ##### Routing
 
 **Trig**: On a rising edge above 2.5V, one arpeggio note is output  
-**V/OCT**: Tracks the V/OCT signal and uses it as the root note of the arpeggiated chord
+**V/OCT**: Tracks the V/OCT signal and uses it as the root note of the arpeggiated chord  
 
 ##### Parameters
 
 **Chord**: Arpeggiated chord type  
 **Mode**: Arpeggio mode — Up, Down, Up&Down, Random  
-**Oct**: Octave range, 1-4 octaves
+**Oct**: Octave range, 1-4 octaves  
 
 ### 13. MIX
 
-**This module mixes two input signals, with gain control per input plus a master output gain**
+**This module mixes two input signals, with gain control per input plus a master output gain**  
 
 ##### Routing
 
 **In1**: Signal 1 to be mixed  
-**In2**: Signal 2 to be mixed
+**In2**: Signal 2 to be mixed  
 
 ##### Parameters
 
 **Gain1**: Gain for signal 1, 0-2x  
 **Gain2**: Gain for signal 2, 0-2x  
-**Master**: Gain for the final mixed output
+**Master**: Gain for the final mixed output  
 
 ### 14. VCA Voltage-Controlled Amplifier
 
-**A voltage-controlled amplifier, typically used to shape relationships between CVs**
+**A voltage-controlled amplifier, typically used to shape relationships between CVs**  
 
 ##### Routing
 
 **CV**: The VCA's control input  
-**In**: The signal input being controlled
+**In**: The signal input being controlled  
 
 ##### Parameters
 
-**---**:
+**---**:  
 **Offset**: Bias applied to the control input  
 **Atten**: Attenuation of the control input  
 
 ### 15. FADER Crossfader
 
-**This module crossfades between two input signals to create specific modulation effects**
+**This module crossfades between two input signals to create specific modulation effects**  
 
 ##### Routing
 
 **In1**: Signal 1 to be crossfaded  
-**In2**: Signal 2 to be crossfaded
+**In2**: Signal 2 to be crossfaded  
 
 ##### Parameters
 
 **Gain1**: Gain for signal 1  
 **Cross**: Crossfade position between signal 1 and signal 2  
-**Gain2**: Gain for signal 2
+**Gain2**: Gain for signal 2  
 
 ### 16. Invert Signal Inverter
 
-**This module maps the input to a 0-4095 value and inverts it according to the Amt parameter**
+**This module maps the input to a 0-4095 value and inverts it according to the Amt parameter**  
 
 ##### Routing
 
@@ -501,68 +507,68 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 ##### Parameters
 
 **---**:  
-**---**:
+**---**:  
 **Amt**: Inversion amount applied to the input signal  
 
 ### 17. CMP Comparator
 
-**This module compares two analog input voltages. Each input can be boosted by 0-2x, and the output is selected by mode: the smaller value, the larger value, or — when the two inputs differ by less than a threshold — their midpoint (otherwise the previous output is held)**
+**This module compares two analog input voltages. Each input can be boosted by 0-2x, and the output is selected by mode: the smaller value, the larger value, or — when the two inputs differ by less than a threshold — their midpoint (otherwise the previous output is held)**  
 
 ##### Routing
 
 **In1**: Input voltage 1 for comparison  
-**In2**: Input voltage 2 for comparison
+**In2**: Input voltage 2 for comparison  
 
 ##### Parameters
 
 **Gain1**: Gain for In1, 0-2x  
 **Gain2**: Gain for In2, 0-2x  
-**Mode**: 6 modes — Min: output the smaller value; Eq8 / Eq16 / Eq32 / Eq64: output the midpoint when the difference is below the threshold (8/16/32/64 LSB); Max: output the larger value
+**Mode**: 6 modes — Min: output the smaller value; Eq8 / Eq16 / Eq32 / Eq64: output the midpoint when the difference is below the threshold (8/16/32/64 LSB); Max: output the larger value  
 
 ### 18. FOLD Wave Folding
 
-**This module merges three wave-shaping algorithms into one, ideal for glitch and timbre distortion. Press P3 to switch between: OVERFL (modulo folding), WFOLD (triangle-wave fold), and CURVE (curve shaping)**
+**This module merges three wave-shaping algorithms into one, ideal for glitch and timbre distortion. Press P3 to switch between: OVERFL (modulo folding), WFOLD (triangle-wave fold), and CURVE (curve shaping)**  
 
 ##### Routing
 
 **In**: Input signal  
-**CV**: Voltage-controlled fold amount, added to the P1 parameter — the larger the value, the stronger the distortion
+**CV**: Voltage-controlled fold amount, added to the P1 parameter — the larger the value, the stronger the distortion  
 
 ##### Parameters
 
 **P1**: Changes with the mode — OVERFL mode: heap size (Heap); WFOLD mode: fold threshold (Thresh); CURVE mode: curve selection (Curve)  
 **DryWet**: Dry / wet mix balance  
-**Mode**: Algorithm — Overfl: modulo folding; Wfold: triangle-wave fold; Curve: curve shaping (Linear / Exp / Log / Smoothstep / Sine / HardClip, 6 curves)
+**Mode**: Algorithm — Overfl: modulo folding; Wfold: triangle-wave fold; Curve: curve shaping (Linear / Exp / Log / Smoothstep / Sine / HardClip, 6 curves)  
 
 ### 19. QUANT Quantizer
 
-**This module quantizes the input signal to a selected scale; you can also set the scale's root note and a pitch offset applied to the final output**
+**This module quantizes the input signal to a selected scale; you can also set the scale's root note and a pitch offset applied to the final output**  
 
 ##### Routing
 
 **Trig**: Triggers quantization of the signal  
-**Sign**: The signal to be quantized
+**Sign**: The signal to be quantized  
 
 ##### Parameters
 
 **Root**: Root note of the quantization scale  
 **Scale**: Scale type — twelve scales available  
-**Offset**: Semitone offset applied to the final output pitch, ±12 semitones
+**Offset**: Semitone offset applied to the final output pitch, ±12 semitones  
 
 ### 20. TIMER Metronome
 
-**This module computes sixteenth-note intervals from the BPM and continuously outputs clock pulses. During playback, the matrix shows four dots marking the current sixteenth-note position, with the current dot filled; in the Param View, the State parameter shows the current bar and beat (e.g. 1/1). Start/stop can be controlled by a Gate input or manually**
+**This module computes sixteenth-note intervals from the BPM and continuously outputs clock pulses. During playback, the matrix shows four dots marking the current sixteenth-note position, with the current dot filled; in the Param View, the State parameter shows the current bar and beat (e.g. 1/1). Start/stop can be controlled by a Gate input or manually**  
 
 ##### Routing
 
 **Gate**: A high level on this input starts playback, a low level stops it  
-**RST**: A rising edge resets the playhead to bar 1, beat 1
+**RST**: A rising edge resets the playhead to bar 1, beat 1  
 
 ##### Parameters
 
 **BPM**: Tempo, 50-180  
 **Meter**: Time signature — 8 options (2/4, 3/4, 4/4, 2/2, 6/8, 12/8, 5/4, 7/8); changes take effect when playback is stopped  
-**State**: Manual play control — a high value starts playback, a low value stops it (note: if started manually it only stops manually; if started by Gate it only stops by Gate)
+**State**: Manual play control — a high value starts playback, a low value stops it (note: if started manually it only stops manually; if started by Gate it only stops by Gate)  
 
 
 (More internal module types will keep arriving — stay tuned)
