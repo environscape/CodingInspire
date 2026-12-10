@@ -191,6 +191,9 @@ When you enter the Preset view by long-pressing the <> knob, you can press or tu
 ###### Preset Storage   
 The module has sixteen storage slots; each slot saves the parameters and routing of all twelve modules.  
 
+###### Renaming Presets  
+Select any user preset in the list and press P2 (the "save" prompt) to enter the name editor. Turn the knobs to change the current character and move the cursor, then confirm per the on-screen prompt to save a custom name. Untouched presets display as "User" by default.  
+
 ###### Initialization   
 The Preset view includes an Init Preset function located above the 16 user presets in the list; select it to initialize the module's parameters.  
 
@@ -603,7 +606,30 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 ### 6. Expansion: I2C Expander
 
-Coming soon
+Manifold supports external expansion devices over I2C, sharing the same I2C bus as the screen. Currently supported:
+
+###### Expand Button
+
+A 4×4 matrix keypad expansion board (PCF8574). Keys can be pressed in any combination without conflict. Their functions are:
+
+- **Select**: quickly jump to / select a module
+- **Random Params**: randomize the current module's parameters
+- **Random Routing**: randomize the current module's input / output routing
+- **Random Type**: randomize the current module's type
+
+> The expansion board is optional; the module works normally without it.
+
+###### More Expansion Devices
+
+More expansion devices are coming soon.
+
+### 7. PC Sync Assistant (Manifold_Rack)
+
+Once connected to a PC over USB, the companion Manifold_Rack assistant app can sync presets bidirectionally with Manifold (**note: enter the Preset View first — sync only starts effectively from there**):
+
+- **Upload (device → PC)**: export all 16 user presets from Manifold for backup on the PC
+- **Download (PC → device)**: send presets edited on the PC back to a chosen slot in Manifold
+- During sync, the Manifold screen shows a status indicator and returns to the preset view when done
 
 ## 5. Firmware Update
 
