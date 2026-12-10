@@ -279,7 +279,7 @@ You can switch between modules at any time with the <> knob. When you are on a m
 
 **Attk**: Attack time, 1 ms-2 s  
 **Sustain**: Level percentage held while the envelope is gated, 0-100%  
-**Dec/Rel**: Release time  
+**Dec&Rel**: Release time  
 
 ### 3. CLKDIV Clock Divider
 
@@ -326,11 +326,11 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 
 ##### Parameters
 
-**SNH**: On — enable sample & hold; In1's value is captured and held on In2's rising edge. Off — disable; In1's signal passes through directly  
+**Clk**: On — enable sample & hold; In1's value is captured and held on In2's rising edge. Off — disable; In1's signal passes through directly  
 **Smooth**: Smoothing amount; when non-zero, smooths the sampled (or direct In1) signal; 0 = no smoothing  
 **Jitter**: Glitch amount; when non-zero, jitters the signal whether or not it was smoothed; 0 = no jitter
 
-### 6. RNDOM Random
+### 6. RANDOM Random
 
 **A random module offering probability gating, random CV, random square-wave bursts, and random noise — each mode with an amount control**
 
@@ -349,7 +349,22 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 3.Bin — on a rising edge, outputs a square wave at a random 0.1-16 Hz frequency and holds it until the next trigger; Amt controls how wildly the frequency varies  
 4.Noise — ignores all inputs and outputs random values continuously; Amt controls how wildly the values vary  
 
-### 7. GENSEQ Generative CV Sequencer
+### 7. Delay Gate Delay
+
+**A trigger-delay module (not an audio delay effect): on a rising edge at In1, it waits a set time, then outputs fixed-width high pulses, optionally repeating N times with linearly decaying amplitude (last pulse fixed at 20%). Scheduled sequences are not cancelled by new triggers; up to 8 triggers can be tracked simultaneously**
+
+##### Routing
+
+**Trig**: A rising edge on this input triggers the delay sequence  
+**CV**: A level input added to the delay amount
+
+##### Parameters
+
+**Repeats**: Repeat count, 1-10 — first pulse at 100% amplitude, last pulse fixed at 20%  
+**Delay**: In Free mode, delay time 10ms-5s; in Sync mode, input-period multiplier (11 steps from 1/3 to 2x)  
+**Mode**: Free — free delay time; Sync — locked to the input signal period
+
+### 8. GENSEQ Generative CV Sequencer
 
 **A generative CV sequencer that builds a sequence from the minimum level / maximum level / step count; changing a range parameter regenerates the sequence**
 
@@ -364,7 +379,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 **Max RG**: Maximum level of the generated CV sequence  
 **Steps**: Total steps of the sequence, 1-16
 
-### 8. Eucld Euclidean Sequencer
+### 9. Eucld Euclidean Sequencer
 
 **A Euclidean rhythm sequencer**
 
@@ -376,27 +391,27 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 ##### Parameters
 
 **Shift**: Rotation offset within the Euclidean pattern  
-**Active**: Number of active (triggering) steps in the pattern
-**Steps**: Total steps of the pattern, 1-16  
+**Active**: Number of active (triggering) steps in the pattern, range 0-Steps (0 = no triggers)
+**Steps**: Total steps of the pattern, 2-16  
 
-### 9. ARP Arpeggiator
+### 10. RNDSKP Random-Skip Sequencer
 
-**An arpeggiator module**
+**A random sequencer integrating clock division, fill patterns, random generation, mutation, and skip — switch between 7 modes via P3**
 
 ##### Routing
 
-**Trig**: On a rising edge above 2.5V, one arpeggio note is output  
-**VOCT**: Tracks the VOCT signal and uses it as the root note of the arpeggiated chord
+**CLK**: A rising edge advances the step; on a falling edge the output goes low  
+**---**:  
 
 ##### Parameters
 
-**Chord**: Arpeggiated chord type  
-**Mode**: Arpeggio mode — Up, Down, Up&Down, Random  
-**Oct**: Octave range, 1-4 octaves
+**Len**: In FILL modes, controls the sequence length (even 4-16 / odd 5-15)  
+**Amount**: Meaning depends on the mode — division ratio / number of high steps / sequence length / mutation mark count / skip probability  
+**Mode**: 7 modes — CLKDIV: clock division; FILL8: even-length fill; FILL7: odd-length fill; POW2: random generation with 2^n lengths; ANY: random generation with any length; MUTAT: 16-step mutation; SKIP: random skip
 
-### 10. Beati Binary Rhythm Sequencer
+### 11. Beati Binary Rhythm Sequencer
 
-**(Experimental) This module generates a rhythm from the binary bits of the P1 and P3 parameters; the step count is also adjustable**
+**(Experimental) This module generates a rhythm from the binary bits of the P1 and P2 parameters; the step count is also adjustable**
 
 ##### Routing
 
@@ -406,10 +421,25 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 ##### Parameters
 
 **P1**: Rhythm pattern parameter 1  
-**P3**: Rhythm pattern parameter 2
+**P2**: Rhythm pattern parameter 2
 **Steps**: Total steps of the sequence, 1-16  
 
-### 11. MIX
+### 12. ARP Arpeggiator
+
+**An arpeggiator module**
+
+##### Routing
+
+**Trig**: On a rising edge above 2.5V, one arpeggio note is output  
+**V/OCT**: Tracks the V/OCT signal and uses it as the root note of the arpeggiated chord
+
+##### Parameters
+
+**Chord**: Arpeggiated chord type  
+**Mode**: Arpeggio mode — Up, Down, Up&Down, Random  
+**Oct**: Octave range, 1-4 octaves
+
+### 13. MIX
 
 **This module mixes two input signals, with gain control per input plus a master output gain**
 
@@ -424,22 +454,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 **Gain2**: Gain for signal 2, 0-2x  
 **Master**: Gain for the final mixed output
 
-### 12. FADER Crossfader
-
-**This module crossfades between two input signals to create specific modulation effects**
-
-##### Routing
-
-**In1**: Signal 1 to be crossfaded  
-**In2**: Signal 2 to be crossfaded
-
-##### Parameters
-
-**Gain1**: Gain for signal 1  
-**Cross**: Crossfade position between signal 1 and signal 2  
-**Gain2**: Gain for signal 2
-
-### 13. VCA Voltage-Controlled Amplifier
+### 14. VCA Voltage-Controlled Amplifier
 
 **A voltage-controlled amplifier, typically used to shape relationships between CVs**
 
@@ -454,7 +469,22 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 **Offset**: Bias applied to the control input  
 **Atten**: Attenuation of the control input  
 
-### 14. Invert Signal Inverter
+### 15. FADER Crossfader
+
+**This module crossfades between two input signals to create specific modulation effects**
+
+##### Routing
+
+**In1**: Signal 1 to be crossfaded  
+**In2**: Signal 2 to be crossfaded
+
+##### Parameters
+
+**Gain1**: Gain for signal 1  
+**Cross**: Crossfade position between signal 1 and signal 2  
+**Gain2**: Gain for signal 2
+
+### 16. Invert Signal Inverter
 
 **This module maps the input to a 0-4095 value and inverts it according to the Amt parameter**
 
@@ -469,7 +499,37 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 **---**:
 **Amt**: Inversion amount applied to the input signal  
 
-### 15. Qunt Quantizer
+### 17. CMP Comparator
+
+**This module compares two analog input voltages. Each input can be boosted by 0-2x, and the output is selected by mode: the smaller value, the larger value, or — when the two inputs differ by less than a threshold — their midpoint (otherwise the previous output is held)**
+
+##### Routing
+
+**In1**: Input voltage 1 for comparison  
+**In2**: Input voltage 2 for comparison
+
+##### Parameters
+
+**Gain1**: Gain for In1, 0-2x  
+**Gain2**: Gain for In2, 0-2x  
+**Mode**: 6 modes — Min: output the smaller value; Eq8 / Eq16 / Eq32 / Eq64: output the midpoint when the difference is below the threshold (8/16/32/64 LSB); Max: output the larger value
+
+### 18. FOLD Wave Folding
+
+**This module merges three wave-shaping algorithms into one, ideal for glitch and timbre distortion. Press P3 to switch between: OVERFL (modulo folding), WFOLD (triangle-wave fold), and CURVE (curve shaping)**
+
+##### Routing
+
+**In**: Input signal  
+**CV**: Voltage-controlled fold amount, added to the P1 parameter — the larger the value, the stronger the distortion
+
+##### Parameters
+
+**P1**: Changes with the mode — OVERFL mode: heap size (Heap); WFOLD mode: fold threshold (Thresh); CURVE mode: curve selection (Curve)  
+**DryWet**: Dry / wet mix balance  
+**Mode**: Algorithm — Overfl: modulo folding; Wfold: triangle-wave fold; Curve: curve shaping (Linear / Exp / Log / Smoothstep / Sine / HardClip, 6 curves)
+
+### 19. QUANT Quantizer
 
 **This module quantizes the input signal to a selected scale; you can also set the scale's root note and a pitch offset applied to the final output**
 
@@ -484,22 +544,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 **Scale**: Scale type — twelve scales available  
 **Offset**: Semitone offset applied to the final output pitch, ±12 semitones
 
-### 16. OVERFL Stack Overflow
-
-**This module is great for glitch effects. The input signal is sliced into multiple sub-signals based on the program's memory size: feed it a rising ramp and you get a series of stepped rising signals; the same applies to falling signals**
-
-##### Routing
-
-**Sign**: Input signal  
-**CV**: Voltage-controlled heap size; adds to the Heap parameter — the larger the value, the smaller the stack and the stronger the overflow effect
-
-##### Parameters
-
-**---**:
-**Heap**: Heap size — the larger the value, the smaller the stack and the stronger the overflow effect  
-**Mode**: Modes: 2^N — power-of-two heap size, up to 2048; Free — any heap size from 1-4095  
-
-### 17. TIMER Metronome
+### 20. TIMER Metronome
 
 **This module computes sixteenth-note intervals from the BPM and continuously outputs clock pulses. During playback, the matrix shows four dots marking the current sixteenth-note position, with the current dot filled; in the Param View, the State parameter shows the current bar and beat (e.g. 1/1). Start/stop can be controlled by a Gate input or manually**
 
@@ -511,7 +556,7 @@ YES: evaluates In1 only; outputs True when In1 is True, and False when In1 is Fa
 ##### Parameters
 
 **BPM**: Tempo, 50-180  
-**---**:  
+**Meter**: Time signature — 8 options (2/4, 3/4, 4/4, 2/2, 6/8, 12/8, 5/4, 7/8); changes take effect when playback is stopped  
 **State**: Manual play control — a high value starts playback, a low value stops it (note: if started manually it only stops manually; if started by Gate it only stops by Gate)
 
 
