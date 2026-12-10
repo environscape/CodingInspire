@@ -111,8 +111,8 @@
         "description_en": "Latest firmware update for Manifold",
         "description_jp": "Manifold の最新ファームウェア",
         "fileType": ".uf2",
-        "url": "support/firmware/Manifold_v1.10.uf2",
-        "version": "v1.10"
+        "url": "support/firmware/Manifold_v1.20.uf2",
+        "version": "v1.20"
       },
       {
         "id": "2",
