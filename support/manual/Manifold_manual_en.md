@@ -1,11 +1,22 @@
 
 
 <center><H1>Manifold Integrated Digital Modulator User Manual</H1></center>
-<center>Firmware Version v1.10</center>
+<center>Firmware Version v1.2</center>
 
 **v1.10 Update Notes (2026-08-14):**
 1. New global **Setting** view (press P1 "set" in the preset view) with four global options: **Qunt Scale** (quantizer VOCT output calibration), **Def Router1 / Def Router2** (default In1/In2 routing on initialization), and **Boot Select** (preset auto-loaded on boot). See Section 14.
 2. New **TIMER** module: after initialization, the first module defaults to TIMER. It outputs 16th-note clock pulses at the set BPM, with Gate start/stop, RST reset, and manual State control. See Section 17 of Chapter 3.
+
+**v1.2 Update Notes (2026-12-10):**
+1. New modules:
+   - **CMP Compare**: analog voltage comparator
+   - **Gate Delay**: gate & delay module
+   - **RndSkip**: evolved random module with mutat / skip / div modes and fill length control
+   - **FOLD** (renamed from OVERFL): more wave-shaping algorithms added
+2. New features:
+   - **I2C Expander**: external extension keys — four non-conflicting decorative keys triggering Select / Random Params / Random Routing / Random Type
+   - **Manifold_Rack PC Sync Assistant**: bidirectional preset sync over USB, with on-screen status
+   - **Preset Naming**: 16 user presets support custom names
 
 
 ## 1. Quick Start
