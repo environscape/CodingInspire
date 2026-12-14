@@ -12,11 +12,22 @@
       "content_en": "<p>Convergence is our most feature-dense digital module to date — packing 23 effect modes into a mere 6HP. Let's take a look at the SpinFV1 DSP engine that powers it.</p><p>The core chip runs at 48kHz / 24bit precision, with all effect algorithms processed at this sample rate with zero latency. Stereo inputs are fed into two parallel DSP channels, enabling either independent processing or serial routing.</p><p>The 23 effects cover modulation types (chorus, flanger, phaser), spatial types (reverb, delay, echo), filter effects, and a range of experimental effects. Delay effects in particular support external clock sync, allowing rhythm modulation to seamlessly integrate with your modular system.</p><p>For the full effect list, parameter descriptions, and firmware updates, please visit the <a href=\"support.html\">support page</a> for the user manual.</p>",
       "content_jp": "<p>Convergence は当社で最も機能密度の高いデジタルモジュールです。わずか 6HP に 23 種類のエフェクトモードを詰め込んでいます。その心臓部である SpinFV1 DSP エンジンを見ていきましょう。</p><p>コアチップは 48kHz / 24bit 精度で動作し、すべてのエフェクトアルゴリズムがこのサンプルレートでゼロレイテンシー処理されます。ステレオ入力は 2 つの並列 DSP チャンネルに送られ、独立処理と直列ルーティングのどちらにも対応します。</p><p>23 種類のエフェクトは、モジュレーション系（コーラス、フランジャー、フェイザー）、空間系（リバーブ、ディレイ、エコー）、フィルター系、そして一連の実験的エフェクトをカバーしています。特にディレイ系は外部クロック同期に対応し、リズムモジュレーションをモジュラーシステムとシームレスに連携させることができます。</p><p>エフェクトの全リスト、パラメーターの説明、ファームウェアのアップデートについては、<a href=\"support.html\">サポートページ</a> でユーザーマニュアルをご覧ください。</p>",
       "cover": "src/Convergence.webp",
-      "images": ["src/Convergence.webp"],
+      "images": [
+        "src/Convergence.webp"
+      ],
       "date": "2026-09-08",
-      "tags": ["技术", "产品"],
-      "tags_en": ["Technology", "Product"],
-      "tags_jp": ["技術", "製品"]
+      "tags": [
+        "技术",
+        "产品"
+      ],
+      "tags_en": [
+        "Technology",
+        "Product"
+      ],
+      "tags_jp": [
+        "技術",
+        "製品"
+      ]
     },
     {
       "id": "manifold-v11",
@@ -30,11 +41,22 @@
       "content_en": "<p>The Manifold multimode modulator gets its v1.1 official firmware release — a major upgrade in both features and experience.</p><p>This update adds a complete setup menu, allowing users to configure default routing, quantization scales, and encoder ratios directly on the module; adds a clock module with beat indicator for more intuitive rhythm module synchronization; and adds 0.25 / 0.5 encoder ratios for finer adjustment.</p><p>The factory preset routing system is also refined — 12 modules now share a default route to gate1 / cv1, and a bug where unsaved settings still took effect has been fixed, ensuring predictable module behavior.</p><p>Firmware files are available on the <a href=\"support.html\">support page</a>, flashable directly via USB.</p>",
       "content_jp": "<p>マルチモードモジュレーター Manifold の v1.1 正式ファームウェアをリリースしました。機能と使い勝手の両面におけるメジャーアップグレードです。</p><p>今回のアップデートでは、モジュール上で直接デフォルトルーティング、音階クオンタイズ、エンコーダー倍率などを設定できる本格的なセットアップメニューを追加しました。また、拍子を表示するクロックモジュールを新設し、リズム系モジュールの同期をより直感的にしました。さらにエンコーダーに 0.25 / 0.5 倍率を加え、微調整がより細やかになっています。</p><p>工場出荷プリセットのルーティングシステムも改善しました。12 個のモジュールすべてに gate1 / cv1 へのデフォルトルートを追加し、設定メニューを保存していないのにパラメーターが有効になってしまう不具合も修正したことで、モジュールの挙動が予測可能になりました。</p><p>ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しています。USB 経由で直接書き込んでアップデートできます。</p>",
       "cover": "src/Manifold.jpg",
-      "images": ["src/Manifold.jpg"],
+      "images": [
+        "src/Manifold.jpg"
+      ],
       "date": "2026-08-03",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "convergence-v20",
@@ -48,11 +70,22 @@
       "content_en": "<p>The Convergence digital effects processor v2.0 firmware is officially released, completing full adaptation to the SpinFV1 DSP engine.</p><p>This update fully adapts all 23 effect modes to the SpinFV1 engine, covering modulation, spatial, filter, and experimental effects. Stereo input can be fed into two parallel DSP channels, supporting independent processing or serial routing; delay effects support external clock sync for seamless integration with the modular system.</p><p>Encoder interaction logic has also been refined — fast value adjustment when not pressed, precise adjustment when pressed; and a frequency-doubled delay degradation feature is added to automatically downgrade when exceeding the maximum delay to prevent overflow.</p><p>Firmware files are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>デジタルエフェクター Convergence の v2.0 ファームウェアを正式リリースしました。SpinFV1 DSP エンジンへの完全対応が完了しています。</p><p>今回のアップデートで 23 種類のエフェクトモードすべてを SpinFV1 エンジンに完全対応させました。モジュレーション系、空間系、フィルター系、実験的エフェクトを網羅しています。ステレオ入力は 2 つの並列 DSP チャンネルに送られ、独立処理または直列ルーティングに対応。ディレイ系は外部クロック同期に対応し、モジュラーシステムとシームレスに連携します。</p><p>エンコーダーの操作ロジックも改善しました。非押下時は素早く値が変化し、押下時は精密に調整できます。また、最大ディレイ時間を超えた場合に自動的にダウングレードしてオーバーフローを防ぐ、倍周波ディレイのデグレード機能も追加しました。</p><p>ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/Convergence.webp",
-      "images": ["src/Convergence.webp"],
+      "images": [
+        "src/Convergence.webp"
+      ],
       "date": "2026-07-31",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "modulus84-v10",
@@ -66,11 +99,22 @@
       "content_en": "<p>The Modulus8+4 dual-track sequencer module gets its v1.0 firmware release.</p><p>This update restructures the overall code, adopts a new interrupt interval, and fixes the previous USB interface non-recognition issue, making the connection between the module and host more stable. Knob reading and LED setting logic are also introduced, working with matrix and split modes to maximize the creative potential of the 8+4 step dual-track structure.</p><p>Each step knob at maximum outputs a random level on the next trigger, and combined with scale quantization and root note selection, improvisation becomes effortless.</p>",
       "content_jp": "<p>デュアルトラックシーケンサー Modulus8+4 モジュールの v1.0 ファームウェアをリリースしました。</p><p>今回のアップデートではコード全体を再構築し、新しい割り込み間隔で動作するようにしました。また、以前の USB インターフェース未認識の問題を修正し、モジュールとホスト間の接続がより安定しています。ノブ読み取りと LED 設定ロジックも同時に実装し、マトリックスモードやスプリットモードと組み合わせることで、8+4 ステップのデュアルトラック構造が持つ創造性を最大限に引き出します。</p><p>各ステップノブを最大まで回すと、次のトリガーでランダムなレベルが出力されます。音階クオンタイズやルート音の選択と組み合わせれば、即興演奏も気軽に楽しめます。</p>",
       "cover": "src/Modulus.png",
-      "images": ["src/Modulus.png"],
+      "images": [
+        "src/Modulus.png"
+      ],
       "date": "2026-07-17",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "quantizer-v10",
@@ -84,11 +128,22 @@
       "content_en": "<p>The Quantizer touch quantizer module gets its v1.0 firmware release.</p><p>This update completes the lm358 op-amp bias parameter calculation and calibration, with the relative offsets of the first five octaves precisely optimized. Recording precision is improved to 1ms / 1kHz sample rate. Core features including press-arpeggio, loop recording, and mode-password switching are complete, and the quantizer is optimized to prevent input jitter from causing output jitter (half-semitone threshold).</p><p>EEPROM recording of the previous mode and playhead reset are also live, allowing state recovery after power loss.</p>",
       "content_jp": "<p>タッチクオンタイザー Quantizer モジュールの v1.0 ファームウェアをリリースしました。</p><p>今回のアップデートでは、lm358 オペアンプに基づくバイアスパラメーターの計算とキャリブレーションを完了し、最初の 5 オクターブの相対オフセットを精密に最適化しました。レコーディング精度は 1ms / 1kHz のサンプルレートに向上しています。押下アルペジオ、ループレコーディング、モードのパスワード切り替えといった主要機能も完成し、入力のジッターが出力のジッターを引き起こさないよう（半半音のしきい値）クオンタイザーを最適化しました。</p><p>前回のモードを EEPROM に記録する機能とプレイヘッドのリセット機能も実装され、電源を切った後も状態を復元できます。</p>",
       "cover": "src/Quantizer.jpg",
-      "images": ["src/Quantizer.jpg"],
+      "images": [
+        "src/Quantizer.jpg"
+      ],
       "date": "2026-07-08",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "randomskip-v20",
@@ -102,11 +157,22 @@
       "content_en": "<p>The RandomSkip module gets its v2.0 firmware release, completing a substantial restructuring of the internal architecture.</p><p>This update ports the original six sub-modes to the new architecture with full verification; adds button switching and LED display logic, and per-mode independent initialization methods to prevent state bleed between modes. A long-press reset event is also added for quick track reset during live improvisation.</p><p>Experimental extensions such as mode 5 and mode 6 are introduced, offering more creative space for users seeking variation.</p>",
       "content_jp": "<p>RandomSkip モジュールの v2.0 ファームウェアをリリースしました。内部アーキテクチャを大幅に再構築しています。</p><p>今回のアップデートでは、既存の 6 つのサブモードを新しいアーキテクチャへ完全に移植し、動作検証も完了しました。ボタンによる切り替えと LED 表示ロジックを追加し、各モードを個別に初期化する方式によってモード間の状態の混線を防いでいます。また長押しリセットイベントを追加し、ライブでの即興演奏中でも現在のトラックを素早くリセットできます。</p><p>さらに、モード 5 やモード 6 といった実験的な拡張も導入し、変化を求めるユーザーにさらなる創意の余地を提供します。</p>",
       "cover": "src/RandomSkip.jpg",
-      "images": ["src/RandomSkip.jpg"],
+      "images": [
+        "src/RandomSkip.jpg"
+      ],
       "date": "2026-06-11",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "randomskip-v10",
@@ -120,11 +186,22 @@
       "content_en": "<p>The RandomSkip four-channel probability/gate generator gets its v1.0 firmware release.</p><p>This update completes the stable output of the base version and achieves 48kHz sample rate operation, making rhythm and probability event responses more precise. An arpeggio mode has also been added, allowing the otherwise random-trigger-focused module to work with external clocks to output predictable melodic lines.</p><p>The mode-switching buttons have been refined, and LED indicators make live operation more intuitive.</p>",
       "content_jp": "<p>4 チャンネルの確率／ゲート信号ジェネレーター RandomSkip の v1.0 ファームウェアをリリースしました。</p><p>今回のアップデートでは、ベーシックバージョンの安定した出力を完成させ、48kHz サンプルレートでの動作を実現しました。リズムや確率イベントへの応答がより正確になります。またアルペジオモードを追加し、ランダムなトリガーを主体とするモジュールでも、外部クロックに同期して予測可能なメロディーラインを出力できるようになりました。</p><p>各モードを切り替えるボタンも改善し、LED 表示とあわせてライブ操作がより直感的になっています。</p>",
       "cover": "src/RandomSkip.jpg",
-      "images": ["src/RandomSkip.jpg"],
+      "images": [
+        "src/RandomSkip.jpg"
+      ],
       "date": "2026-05-26",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "vfam-v21",
@@ -138,11 +215,22 @@
       "content_en": "<p>The VFAM module gets its v2.1 firmware release, with a compatibility upgrade for the latest hardware revision.</p><p>This update adds compatibility for the new D5 circuit pin, ensuring that new-batch hardware continues to run synchronization functions stably. It is fully backward compatible with older hardware batches, so users need not worry about post-upgrade failures.</p><p>Firmware files are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>VFAM モジュールの v2.1 ファームウェアをリリースしました。最新のハードウェアリビジョンに向けた互換性のアップグレードです。</p><p>今回のアップデートでは新しい D5 回路ピンへの互換性を追加し、新ロットのハードウェアでも従来の同期機能が安定して動作することを確保しました。旧ロットのハードウェアとも完全に後方互換性があるため、アップデート後に使えなくなる心配はありません。</p><p>ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/VFAM.webp",
-      "images": ["src/VFAM.webp"],
+      "images": [
+        "src/VFAM.webp"
+      ],
       "date": "2026-04-02",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "vfam-v20",
@@ -156,11 +244,22 @@
       "content_en": "<p>The VFAM (MOOG DFAM dedicated sync) module gets its v2.0 firmware release.</p><p>This update primarily adds version-number log output, allowing users to quickly confirm the current firmware version during troubleshooting or device verification. The power-on LED flash indicator has also been optimized for clearer module status at a glance.</p><p>Firmware files are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>VFAM（MOOG DFAM 専用シンクロナイザー）モジュールの v2.0 ファームウェアをリリースしました。</p><p>今回のアップデートでは主にバージョン番号のログ出力機能を追加しました。トラブルシューティングやデバイスの確認時に、ログから現在のファームウェアバージョンを素早く特定できます。また、起動時の LED 点滅表示を最適化し、モジュールの電源投入状態がひと目で分かるようになりました。</p><p>ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/VFAM.webp",
-      "images": ["src/VFAM.webp"],
+      "images": [
+        "src/VFAM.webp"
+      ],
       "date": "2026-03-30",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "cv2midi-v22",
@@ -174,11 +273,22 @@
       "content_en": "<p>The CV2MIDI module gets another upgrade, with v2.2 firmware further refining control precision in multi-channel scenarios.</p><p>This update introduces a channel and ID differentiation mechanism that sends independent control information to different external devices, adds a zero-exclusion feature to prevent meaningless zero-value transmissions, and supports unified note-off for cleaner stop operations in multi-channel setups (cross-channel batch off not yet supported).</p><p>An LGT-compatible variant is also provided to cover additional hardware branches.</p>",
       "content_jp": "<p>CV2MIDI モジュールがさらにアップグレード。v2.2 ファームウェアでは、マルチチャンネル環境での制御精度をさらに高めました。</p><p>今回のアップデートではチャンネルと ID の識別機構を導入し、異なる外部デバイスへ個別の制御情報を送信できるようにしました。無意味なゼロ値の送信を防ぐ 0 排除機能を新たに追加し、一括ノートオフにも対応したことで、マルチチャンネル環境での停止操作がよりシンプルになります（チャンネルをまたいだ一括オフには未対応）。</p><p>さらに LGT 互換バージョンも用意し、より多くのハードウェアブランチをカバーしています。</p>",
       "cover": "src/CV2MIDI.jpg",
-      "images": ["src/CV2MIDI.jpg"],
+      "images": [
+        "src/CV2MIDI.jpg"
+      ],
       "date": "2026-03-23",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "cv2midi-v21",
@@ -192,11 +302,22 @@
       "content_en": "<p>The CV2MIDI module receives its v2.1 firmware upgrade, focusing on multi-channel polyphonic capability.</p><p>This update introduces a polyphonic version capable of sending multiple note events simultaneously, enabling richer performance information for external synthesizers. It also fixes a previous CC control message transmission error, ensuring more stable parameter control response.</p><p>Users can view and edit mappings via the configuration helper. Firmware files are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>CV2MIDI モジュールに v2.1 ファームウェアアップグレードをお届けします。マルチチャンネルのポリフォニック性能を重点的に強化しました。</p><p>今回のアップデートではマルチポリフォニックバージョンを追加し、複数のノートイベントを同時に送信できるようにしました。外部シンセサイザーがより豊かな演奏情報を受け取れます。また、以前の CC コントロールメッセージ送信エラーも修正し、パラメーター制御の応答がより安定しました。</p><p>マッピングの確認と編集はコンフィグレーションヘルパーから行えます。ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/CV2MIDI.jpg",
-      "images": ["src/CV2MIDI.jpg"],
+      "images": [
+        "src/CV2MIDI.jpg"
+      ],
       "date": "2026-02-25",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "manifold-v1",
@@ -210,11 +331,22 @@
       "content_en": "<p>After months of beta testing and iterations, the Manifold multimode modulator has finally received its first official firmware v1.0.</p><p>This release includes full support for all 16 built-in modules: LFO, EG, CLKDIV, Logic, SNH, RNDOM, SEQ, Eucld, ARP, Beati, MIX, FADER, VCA, Invert, Qunt, and OVERFL. Each module has been carefully tuned to perform reliably across different workflows.</p><p>We also rewrote the routing engine between modules, further reducing signal routing latency. Users can now freely establish connections between any modules to create truly flexible modulation networks.</p><p>Firmware files are available on the <a href=\"support.html\">support page</a> and can be flashed directly via USB.</p>",
       "content_jp": "<p>数か月にわたるベータテストと改良を経て、マルチモードモジュレーター Manifold にようやく最初の正式ファームウェア v1.0 が登場しました。</p><p>今回のリリースでは 16 個の内蔵モジュールすべてを完全サポートします：LFO、EG、CLKDIV、Logic、SNH、RNDOM、SEQ、Eucld、ARP、Beati、MIX、FADER、VCA、Invert、Qunt、OVERFL。各モジュールは細かくパラメーターを調整し、さまざまなワークフローで安定して性能を発揮できるようにしています。</p><p>また、モジュール間のルーティングエンジンを書き直し、信号伝達のレイテンシーをさらに低減しました。ユーザーは任意のモジュール間に自由に接続を張り、真に柔軟なモジュレーションネットワークを構築できます。</p><p>ファームウェアファイルは <a href=\"support.html\">サポートページ</a> に公開しており、USB 経由で直接書き込んでアップデートできます。</p>",
       "cover": "src/Manifold.jpg",
-      "images": ["src/Manifold.jpg"],
+      "images": [
+        "src/Manifold.jpg"
+      ],
       "date": "2026-01-10",
-      "tags": ["产品", "固件"],
-      "tags_en": ["Product", "Firmware"],
-      "tags_jp": ["製品", "ファームウェア"]
+      "tags": [
+        "产品",
+        "固件"
+      ],
+      "tags_en": [
+        "Product",
+        "Firmware"
+      ],
+      "tags_jp": [
+        "製品",
+        "ファームウェア"
+      ]
     },
     {
       "id": "midi2cvmk2-v41",
@@ -228,11 +360,22 @@
       "content_en": "<p>The MIDI2CV MK2 module gets its v4.1 firmware release, continuing the v4.0 dual-channel (ch1/ch2) + 3xCV (vel1/vel2/mod) architecture.</p><p>This update focuses on reducing 3xCV output ripple over v4.0 for more stable control voltage, introduces a fast PWM method to improve analog output precision, and switches random-length calculation to linear for more predictable random triggering. Documentation has also been refined.</p><p>Firmware files and upgrade instructions are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>MIDI2CV MK2 モジュールの v4.1 ファームウェアをリリースしました。v4.0 のデュアルチャンネル（ch1/ch2）＋ 3xCV（vel1/vel2/mod）アーキテクチャを引き継いでいます。</p><p>今回のアップデートでは、v4.0 をベースに 3xCV 出力のリップルを重点的に低減し、コントロール電圧をより安定させました。高速 PWM 方式を導入してアナログ出力の精度を高め、ランダム長の計算方式を線形に変更することでランダムトリガーをより予測しやすくしています。説明書も整理しました。</p><p>ファームウェアファイルとアップグレード手順は <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/MIDI2CV_MK2.webp",
-      "images": ["src/MIDI2CV_MK2.webp"],
+      "images": [
+        "src/MIDI2CV_MK2.webp"
+      ],
       "date": "2025-08-18",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "midi2cvmk2-v42",
@@ -246,11 +389,22 @@
       "content_en": "<p>The MIDI2CV MK2 module gets its v4.2 firmware release, completing a substantial restructure from the dual-channel architecture into a four-mode version.</p><p>This update introduces a four-mode architecture with clock division and transport (playback-control) sync; adds a tuning function and two extra gate modes; raises note-processing priority; and stops sending clock on transport-stop events. It also fixes issues where mode=1 or the D8 jumper state failed to listen on channels 3/4 and where mod output failed, restructures the code, and removes the internal sequencer reservation.</p><p>Firmware files and upgrade instructions are available on the <a href=\"support.html\">support page</a>.</p>",
       "content_jp": "<p>MIDI2CV MK2 モジュールの v4.2 ファームウェアをリリースしました。デュアルチャンネルアーキテクチャから 4 モード版へと大幅に再構築しています。</p><p>今回のアップデートでは 4 モードアーキテクチャを導入し、クロック分周とトランスポート（再生制御）同期の機能を追加しました。チューニング機能と 2 つの追加ゲートモードを加え、ノート処理の優先度を高め、トランスポートストップ時にクロック送信を停止するようにしています。また、mode=1 および D8 ジャンパーの状態でチャンネル 3/4 をリスニングしない問題や、mod が出力できない問題を修正し、コード構造を整理するとともに内部シーケンサーの予約を削除しました。</p><p>ファームウェアファイルとアップグレード手順は <a href=\"support.html\">サポートページ</a> に公開しています。</p>",
       "cover": "src/MIDI2CV_MK2.webp",
-      "images": ["src/MIDI2CV_MK2.webp"],
+      "images": [
+        "src/MIDI2CV_MK2.webp"
+      ],
       "date": "2026-07-23",
-      "tags": ["固件", "产品"],
-      "tags_en": ["Firmware", "Product"],
-      "tags_jp": ["ファームウェア", "製品"]
+      "tags": [
+        "固件",
+        "产品"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Product"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "製品"
+      ]
     },
     {
       "id": "manifold-modulation-network-review",
@@ -264,11 +418,53 @@
       "content_en": "<p>Every Eurorack case eventually runs out of modulation. You can buy more LFOs, S&amp;H and logic gates, but at 6HP each, four of them eat half the case. Manifold takes another route: instead of selling you more modules, it fits twelve of them into 8HP and lets you patch them internally.</p><h2>What it actually is</h2><p>Twelve virtual modules, each with 2 inputs, 1 output and 3 parameters, able to route into each other like patch cables.</p><p>The panel has 6 outputs, 3 CV inputs and 3 Gate inputs. Those six jacks are not the whole story — six of the twelve modules feed the physical outputs, while the rest can keep passing signal internally. A chain can run through four or five stages and still use only one output jack.</p><p>What you usually lack is not another LFO, but a way to let this LFO be shaped by an envelope, then quantized, then pushed by another signal. Ordinary modules can't do that without spending a jack and a cable at every step. Inside Manifold, those connections cost nothing.</p><h2>Four patches I keep coming back to</h2><h3>1. A clock skeleton built inside</h3><p>TIMER sixteenth notes → CLKDIV → Eucld rhythm gates. The whole chain runs internally, takes no input jack, and the BPM is adjustable from 50–180. Later you can feed an external clock into a Gate input and replace the TIMER.</p><h3>2. A random melody that drifts</h3><p>RNDOM RndCV → SNH → Qunt → Out. Scale switches between twelve scales, Root sets the key, Offset transposes ±12 semitones. RNDOM's Amt sets the random range: small gives a motif circling one note, large gives free fall.</p><h3>3. Logic gates for drums</h3><p>Gate1 and Gate2 into Logic's AND, output opening a VCA. Two differently divided clocks ANDed together produce a rhythm more interesting than either alone. Logic also offers OR / NOT / YES.</p><h3>4. Glitch stairs</h3><p>LFO saw → OVERFL → MIX. The Heap parameter slices the input into stairs; smaller means denser, with an immediate digital-broken feel.</p><p>All four patches share one thing: the cables are not on the panel. You see nothing in the case, yet four or five stages are running inside.</p><h2>One interaction model, seventeen modules</h2><p>Turn the encoder to change modules, short-press to switch between Router and Param views, long-press for presets. The three knobs always map to the bottom three rows of the screen, and pressing a knob while turning gives coarse adjustment. All seventeen module types follow the same rules, so you learn it once; the first line on screen always explains what the routed input does.</p><p>Preset Gen is the other feature I use constantly: it randomly generates twelve module types and their routing. Often you don't need it to be right, only to give you a starting point. With Boot Select, the module can boot straight into a preset, or even generate one at power-on.</p><h2>What it does not do</h2><p>Outputs are 0–10V unipolar, which suits VCAs, filters and envelopes, but negative-voltage destinations need handling elsewhere. The DAC is 12-bit / 8kHz — plenty for modulation, though at 2.4mV per step across 0–10V it is not a precision tuning tool. There is no global clock-sync bus: the LFOs will not lock to BPM by themselves and need the TIMER or an external gate to drive them. There is no recording or CV looping, and presets are sixteen EEPROM slots. The I²C expansion header is there, but not yet released.</p><p>These are not flaws so much as the role it chose. For clocking and rhythm, Pamela's PRO Workout has taken that job about as far as it goes; for high-resolution channels and CV recording, Juniper is a top pick on a different road. Manifold does a third thing: it turns scattered modulation into a network, in the smallest space possible.</p><h2>Who it is for</h2><ul><li>Small cases that need every modulation type at once: seventeen modules in 8HP.</li><li>Systems that already have a clock source but lack internal connections.</li><li>People who like to randomize first and edit later: Preset Gen is a good start.</li><li>Live sets that need to boot straight into a working state: Boot Select.</li><li>Cost-conscious builds: RP2040, 24mm deep, 100mA, drag-and-drop UF2 updates.</li></ul><p>Specs: 8HP / approx. 24mm deep / +12V 100mA, -12V 10mA / 6 outputs 0–10V / 3 CV + 3 Gate inputs / 12-bit 8kHz / 16 user presets plus factory presets / reverse-polarity protection.</p><p>Full documentation and firmware updates are on the <a href=\"support/manual/Manifold_manual.html?lang=en\">user manual</a> and <a href=\"support.html\">support page</a>; product details are on the <a href=\"product.html?id=1\">product page</a>, and it is available from <a href=\"https://m.tb.cn/h.SQfZFM67ZAOsRs2\" target=\"_blank\" rel=\"noopener\">Taobao</a> or <a href=\"https://www.perfectcircuit.com/coding-inspire-modular\" target=\"_blank\" rel=\"noopener\">Perfect Circuit</a>.</p>",
       "content_jp": "<p>Eurorack を組んでいると、遅かれ早かれモジュレーションが足りなくなります。LFO、S&amp;H、ロジックゲートを買い足せば解決しますが、6HP のモジュールを 4 つ並べればケースの半分が埋まります。Manifold は別の道を選びました。モジュールを増やすのではなく、12 個のモジュールを 8HP に収め、内部で自由にパッチできるようにしたのです。</p><h2>そもそも何なのか</h2><p>12 個の仮想モジュールがあり、それぞれに 2 つの入力、1 つの出力、3 つのパラメーターがあります。モジュール同士はパッチケーブルのようにつなげます。</p><p>パネル上の端子は出力 6、CV 入力 3、Gate 入力 3 です。ただしこの 6 つの出力がすべてではありません。12 個のモジュールのうち 6 個が物理出力に接続され、残りは内部で信号を渡し続けられます。4〜5 段の処理を通しても、使う出力ジャックは 1 つで済みます。</p><p>足りないのは「もう 1 つ LFO」ではなく、「この LFO をエンベロープで形づくり、クオンタイズし、さらに別の信号で押さえたい」という発想のほうです。普通のモジュールでは、そのたびにジャックとケーブルが必要です。Manifold の内部では、その接続にかかるコストはゼロです。</p><h2>よく使う 4 つのパッチ</h2><h3>1. 内部で組むクロックの骨組み</h3><p>TIMER の 16 分音符 → CLKDIV → Eucld のリズムゲート。すべて内部で完結し、入力ジャックを消費しません。BPM は 50〜180 で調整できます。あとから外部クロックを Gate 入力に入れれば、TIMER を置き換えられます。</p><h3>2. 音程の揺れるランダムメロディ</h3><p>RNDOM の RndCV → SNH → Qunt → Out。Scale は 12 音階を切り替え、Root で調を変え、Offset で ±12 半音の移調ができます。RNDOM の Amt がランダム幅を決め、小さければ 1 音の周りを巡るモチーフに、大きければ完全な自由落下になります。</p><h3>3. ロジックゲートで組むドラム</h3><p>Gate1 と Gate2 を Logic の AND に入れ、出力で VCA を開きます。分周の異なる 2 つのクロックを AND すると、どちらか単体より面白いリズムになります。Logic には OR / NOT / YES もあります。</p><h3>4. グリッチの階段</h3><p>LFO のノコギリ波 → OVERFL → MIX。Heap パラメーターが入力を階段状に刻み、小さくすれば密になり、デジタルが砕けた感触が直接出ます。</p><p>4 つのパッチに共通するのは、ケーブルがパネル上にないことです。ケースには何も見えませんが、内部では 4〜5 段が動いています。</p><h2>1 つの操作系で 17 種類のモジュール</h2><p>エンコーダーを回してモジュールを切り替え、短押しで Router ビューと Param ビューを行き来し、長押しでプリセットに入ります。3 つのノブは常に画面下 3 行に対応し、押しながら回すと粗調整になります。17 種類すべてが同じルールなので、一度覚えれば済みます。画面 1 行目には、その入力が何をするのかが常に表示されます。</p><p>もう一つよく使うのが Preset Gen です。12 個のモジュールの種類と相互ルーティングをランダムに生成します。「正しい」必要はなく、出発点が欲しいときに便利です。Boot Select と組み合わせれば、起動時に特定のプリセットを読み込むことも、起動時にランダム生成することもできます。</p><h2>やらないこと</h2><p>出力は 0〜10V の単極性で、VCA、フィルター、エンベロープには向いていますが、負電圧が必要な場面は外部で処理します。DAC は 12-bit / 8kHz で、モジュレーションには十分ですが、0〜10V で 1 ステップ約 2.4mV なので精密なチューニング用途には向きません。グローバルなクロック同期バスはなく、LFO が自動で BPM にロックすることはありません。TIMER か外部 Gate で駆動させる必要があります。録音や CV ループもなく、プリセットは EEPROM 上の 16 スロットです。I²C 拡張ヘッダーはありますが、まだ未公開です。</p><p>これらは欠点というより、選んだ役割です。クロックとリズムなら Pamela's PRO Workout が突き詰めています。高分解能のチャンネルと CV 録音なら Juniper が別の道の先頭にいます。Manifold は 3 つ目のこと、つまり最小のスペースで散らばったモジュレーションを 1 つの網にすることを担当します。</p><h2>向いている人</h2><ul><li>小さなケースでモジュレーションの種類を一気に揃えたい人：17 種類、8HP。</li><li>クロック源はあるが内部接続が足りない人。</li><li>まずランダムに組んでから直したい人：Preset Gen が出発点になります。</li><li>ライブで起動直後から使える状態が必要な人：Boot Select。</li><li>コストを抑えたい人：RP2040、奥行き 24mm、100mA、UF2 のドラッグ＆ドロップ更新。</li></ul><p>仕様：8HP / 奥行き約 24mm / +12V 100mA、-12V 10mA / 6 出力 0〜10V / 3 CV + 3 Gate 入力 / 12-bit 8kHz / ユーザープリセット 16 + 工場出荷プリセット / 逆接続保護。</p><p>モジュールの詳細とファームウェアは <a href=\"support/manual/Manifold_manual.html?lang=jp\">ユーザーマニュアル</a> と <a href=\"support.html\">サポートページ</a> にあります。製品情報は <a href=\"product.html?id=1\">製品ページ</a>、購入は <a href=\"https://m.tb.cn/h.SQfZFM67ZAOsRs2\" target=\"_blank\" rel=\"noopener\">Taobao</a> または <a href=\"https://www.perfectcircuit.com/coding-inspire-modular\" target=\"_blank\" rel=\"noopener\">Perfect Circuit</a> から。</p>",
       "cover": "src/Manifold.jpg",
-      "images": ["src/Manifold.jpg", "support/img/Manifold_Structure.png", "support/img/Manifold_Workflow.png"],
+      "images": [
+        "src/Manifold.jpg",
+        "support/img/Manifold_Structure.png",
+        "support/img/Manifold_Workflow.png"
+      ],
       "date": "2026-11-26",
-      "tags": ["评测", "产品"],
-      "tags_en": ["Review", "Product"],
-      "tags_jp": ["レビュー", "製品"]
+      "tags": [
+        "评测",
+        "产品"
+      ],
+      "tags_en": [
+        "Review",
+        "Product"
+      ],
+      "tags_jp": [
+        "レビュー",
+        "製品"
+      ]
+    },
+    {
+      "id": "manifold-opensource-port",
+      "title": "Manifold 固件移植至 Europi 与 Ornament & Crime",
+      "title_en": "Manifold Firmware Ported to Europi and Ornament & Crime",
+      "title_jp": "Manifold ファームウェアを Europi と Ornament & Crime へ移植",
+      "summary": "Manifold 固件已移植到 Europi 和 Ornament & Crime 两个开源模块，如果你手里有这些模块，现在就可以免费体验。",
+      "summary_en": "The Manifold firmware has been ported to the Europi and Ornament & Crime open-source modules. If you own either device, you can now try it for free.",
+      "summary_jp": "Manifold のファームウェアを Europi と Ornament & Crime のオープンソースモジュールへ移植しました。どちらかをお持ちなら、今すぐ無料でお試しいただけます。",
+      "content": "<p>Manifold 已经移植到 Europi 和 Ornament &amp; Crime 两个开源模块上啦。如果你手里有这些模块，现在就可以免费、自由地体验它。</p><p>Coding Inspire 编码灵感模块化已经将 Manifold 的固件移植到 Europi 和 Ornament &amp; Crime 这两个开源模块之上，目的是共建更好的模块生态，也让模块玩家之间的交流与体验更顺畅。</p><p>固件文件可直接下载：<a href=\"support/firmware/Manifold4Europi_v1.1.uf2\" target=\"_blank\" rel=\"noopener\">Manifold4Europi v1.1（.uf2）</a>、<a href=\"support/firmware/Manifold4O_C_v1.1.hex\" target=\"_blank\" rel=\"noopener\">Manifold4O_C v1.1（.hex）</a>；升级指引与源码见 <a href=\"https://github.com/environscape/ManifoldOpenSource\" target=\"_blank\" rel=\"noopener\">ManifoldOpenSource</a> 仓库。Manifold 的原版说明书见 <a href=\"support/manual/Manifold_manual.html\">用户手册</a>，更多固件与文档也可查阅 <a href=\"support.html\">支持页面</a>。</p>",
+      "content_en": "<p>Manifold has been ported to the Europi and Ornament &amp; Crime modules. If you own either device, you can now try it for free.</p><p>Coding Inspire has ported the Manifold firmware to the Europi and Ornament &amp; Crime open-source modules, so that we can build a better modular ecosystem and make it easier for players to exchange ideas and share experiences.</p><p>Firmware files are available for direct download: <a href=\"support/firmware/Manifold4Europi_v1.1.uf2\" target=\"_blank\" rel=\"noopener\">Manifold4Europi v1.1 (.uf2)</a> and <a href=\"support/firmware/Manifold4O_C_v1.1.hex\" target=\"_blank\" rel=\"noopener\">Manifold4O_C v1.1 (.hex)</a>; the upgrade guide and source code are in the <a href=\"https://github.com/environscape/ManifoldOpenSource\" target=\"_blank\" rel=\"noopener\">ManifoldOpenSource</a> repository. The original Manifold manual is available in the <a href=\"support/manual/Manifold_manual.html\">user manual</a>; more firmware and documentation can be found on the <a href=\"support.html\">support page</a>.</p>",
+      "content_jp": "<p>Manifold が Europi と Ornament &amp; Crime のモジュールに移植されました。どちらかをお持ちなら、今すぐ無料でお試しいただけます。</p><p>Coding Inspire は、Manifold のファームウェアを Europi と Ornament &amp; Crime という 2 つのオープンソースモジュールへ移植しました。より良いモジュラーエコシステムを築き、プレイヤー同士の交流と体験をよりスムーズにするためです。</p><p>ファームウェアファイルは直接ダウンロードできます：<a href=\"support/firmware/Manifold4Europi_v1.1.uf2\" target=\"_blank\" rel=\"noopener\">Manifold4Europi v1.1（.uf2）</a>、<a href=\"support/firmware/Manifold4O_C_v1.1.hex\" target=\"_blank\" rel=\"noopener\">Manifold4O_C v1.1（.hex）</a>。アップグレードの手順とソースコードは <a href=\"https://github.com/environscape/ManifoldOpenSource\" target=\"_blank\" rel=\"noopener\">ManifoldOpenSource</a> リポジトリをご覧ください。Manifold のオリジナルマニュアルは <a href=\"support/manual/Manifold_manual.html\">ユーザーマニュアル</a> をご覧ください。その他のファームウェアやドキュメントは <a href=\"support.html\">サポートページ</a> からどうぞ。</p>",
+      "cover": "src/banner01.jpg",
+      "images": [
+        "src/banner01.jpg"
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "固件",
+        "开源"
+      ],
+      "tags_en": [
+        "Firmware",
+        "Open Source"
+      ],
+      "tags_jp": [
+        "ファームウェア",
+        "オープンソース"
+      ]
     }
   ]
 }
