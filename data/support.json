@@ -3,6 +3,7 @@
     "manuals": [
       {
         "id": "2",
+        "productId": "1",
         "productName": "Manifold",
         "title": "Manifold 用户手册",
         "title_en": "Manifold User Manual",
@@ -17,6 +18,7 @@
       },
       {
         "id": "4",
+        "productId": "3",
         "productName": "CV2MIDI",
         "title": "CV2MIDI 用户手册",
         "title_en": "CV2MIDI User Manual",
@@ -31,6 +33,7 @@
       },
       {
         "id": "5",
+        "productId": "2",
         "productName": "MIDI2CV",
         "title": "MIDI2CV 用户手册",
         "title_en": "MIDI2CV User Manual",
@@ -45,6 +48,7 @@
       },
       {
         "id": "2",
+        "productId": "5",
         "productName": "Convergence",
         "title": "Convergence 用户手册",
         "title_en": "Convergence User Manual",
@@ -59,6 +63,7 @@
       },
       {
         "id": "6",
+        "productId": "16",
         "productName": "Modulus84",
         "title": "Modulus8+4 用户手册",
         "title_en": "Modulus8+4 User Manual",
@@ -73,6 +78,7 @@
       },
       {
         "id": "7",
+        "productId": "4",
         "productName": "Quantizer",
         "title": "Quantizer 用户手册",
         "title_en": "Quantizer User Manual",
@@ -103,6 +109,7 @@
     "firmware": [
       {
         "id": "1",
+        "productId": "1",
         "productName": "Manifold",
         "title": "Manifold 固件",
         "title_en": "Manifold Firmware",
@@ -116,6 +123,7 @@
       },
       {
         "id": "2",
+        "productId": "12",
         "productName": "VFAM",
         "title": "VFAM 固件",
         "title_en": "VFAM Firmware",
@@ -131,6 +139,7 @@
       },
       {
         "id": "3",
+        "productId": "2",
         "productName": "MIDI2CV",
         "title": "MIDI2CV 固件",
         "title_en": "MIDI2CV Firmware",
@@ -147,6 +156,7 @@
       },
       {
         "id": "4",
+        "productId": "5",
         "productName": "Convergence",
         "title": "Convergence 固件",
         "title_en": "Convergence Firmware",
@@ -162,6 +172,7 @@
       },
       {
         "id": "5",
+        "productId": "4",
         "productName": "Quantizer",
         "title": "Quantizer 固件",
         "title_en": "Quantizer Firmware",
@@ -175,6 +186,7 @@
       },
       {
         "id": "6",
+        "productId": "3",
         "productName": "CV2MIDI",
         "title": "CV2MIDI 固件",
         "title_en": "CV2MIDI Firmware",

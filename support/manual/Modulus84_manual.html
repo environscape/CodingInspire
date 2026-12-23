@@ -1482,16 +1482,26 @@ nav.scrolled {
         const mdCache = {};
 
         // 重试配置
-        const maxRetries = 3;
-        const retryInterval = 1000;
-        let retryCount = 0;
+        const retryInterval = 1000;        // 每次重试的间隔时间
+        const fetchTimeout = 8000;         // 单次请求的超时时间
+        const reloadAfter = 15000;         // 连续失败超过该时长则自动刷新页面
+        let retryCount = 0;                // 连续失败次数
+        let firstFailTime = 0;             // 首次失败的时间戳
 
         /**
-         * 带重试机制的fetch请求
+         * 带超时与自动重试的fetch请求
+         * 失败后原地重试，连续失败超过15秒则刷新页面重新加载，直到成功
          */
-        const fetchWithRetry = async (url, retries = 0) => {
+        const fetchWithRetry = async (url) => {
             try {
-                const response = await fetch(url);
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), fetchTimeout);
+                let response;
+                try {
+                    response = await fetch(url, { signal: controller.signal });
+                } finally {
+                    clearTimeout(timeoutId);
+                }
                 if (response.status === 404) {
                     // 404表示文件确定不存在（该语言未提供），不进行重试
                     const notFoundError = new Error(`File not found: ${url}`);
@@ -1501,24 +1511,32 @@ nav.scrolled {
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
+                // 加载成功：重置失败计时
+                retryCount = 0;
+                firstFailTime = 0;
                 return await response.text();
             } catch (error) {
                 if (error.notFound) {
                     throw error;
                 }
-                if (retries < maxRetries) {
-                    console.log(`请求失败，正在重试（第 ${retries + 1} 次）...`);
-                    await new Promise(resolve => setTimeout(resolve, retryInterval));
-                    return fetchWithRetry(url, retries + 1);
+                if (!firstFailTime) {
+                    firstFailTime = Date.now();
+                    retryCount = 0;
                 }
-                console.error('请求失败，已达到最大重试次数:', error);
-                document.getElementById('retry-button').style.display = 'block';
-                const sourceLink = document.getElementById('source-link');
-                sourceLink.href = mdFilePath;
-                sourceLink.textContent = `查看源文件: ${mdFilePath}`;
-                sourceLink.style.display = 'inline-block';
-                document.getElementById('loading-tip').textContent = '加载失败，请检查网络或点击重试';
-                throw error;
+                retryCount++;
+                // 连续失败超过15秒：刷新页面重新加载，直到加载成功
+                if (Date.now() - firstFailTime >= reloadAfter) {
+                    document.getElementById('loading-tip').textContent = '加载失败，正在刷新页面...';
+                    document.getElementById('loading-tip').style.display = 'block';
+                    console.warn('连续加载失败超过15秒，刷新页面重试:', error);
+                    window.location.reload();
+                    return new Promise(() => {}); // 等待刷新，阻断后续流程
+                }
+                console.log(`请求失败，正在自动重试（第 ${retryCount} 次）...`);
+                document.getElementById('loading-tip').textContent = `加载失败，正在自动重试（第 ${retryCount} 次）...`;
+                document.getElementById('loading-tip').style.display = 'block';
+                await new Promise(resolve => setTimeout(resolve, retryInterval));
+                return fetchWithRetry(url);
             }
         };
 
@@ -1658,7 +1676,7 @@ nav.scrolled {
                 return mdCache[langCode];
             }
             try {
-                const text = await fetchWithRetry(getMdPath(langCode), retryCount);
+                const text = await fetchWithRetry(getMdPath(langCode));
                 mdCache[langCode] = text;
                 return text;
             } catch (error) {

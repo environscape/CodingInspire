@@ -112,8 +112,7 @@
           "desc_en": "Stack overflow module, perfect for glitch effects",
           "desc_jp": "グリッチエフェクトの制作に最適なスタックオーバーフローモジュール"
         }
-      ],
-      "manualUrl": "https://environscape.github.io/CodingInspire/support/manual/Manifold_manual.html"
+      ]
     },
     {
       "id": "2",
@@ -137,8 +136,7 @@
           "desc_en": "Programmable Eurorack module synthesizer\nPerfect for pairing with drum machines, sequencers, and MIDI-equipped control keyboards\nAutomatically switches to probability mode after 10 seconds of no MIDI signal\nFirmware version v4.1",
           "desc_jp": "プログラマブルなEurorackモジュラーシンセサイザーモジュール\nドラムマシン、シーケンサー、MIDI付きコントロールキーボードとの組み合わせに最適\nMIDI信号を10秒間受信しないと自動的に確率モードへ切り替え\nファームウェアバージョン v4.1"
         }
-      ],
-      "manualUrl": "https://github.com/environscape/Midi2CV/tree/master/Midi2CV_v4.2"
+      ]
     },
     {
       "id": "5",
@@ -162,8 +160,7 @@
           "desc_en": "Multi-mode digital effects processor\nContains 23 effect modes\nSupports clock-synced delay effects\nStereo input and output",
           "desc_jp": "マルチモードデジタルエフェクター\n23種類のエフェクトモードを搭載\nクロック同期ディレイエフェクトに対応\nステレオ入出力"
         }
-      ],
-      "manualUrl": "https://environscape.github.io/CodingInspire/support/manual/Convergence_manual.html"
+      ]
     },
     {
       "id": "4",
@@ -199,8 +196,7 @@
           "desc_en": "Receives clock signals via the CV In interface and alternately outputs the pitch corresponding to the pressed touch points",
           "desc_jp": "CV Inインターフェースでクロック信号を受信し、押されたタッチポイントに対応する音高を交互に出力します"
         }
-      ],
-      "manualUrl": "https://environscape.github.io/CodingInspire/support/manual/Quantizer_manual.html"
+      ]
     },
     {
       "id": "3",
@@ -224,8 +220,7 @@
           "desc_en": "CV to MIDI converter module\nSupports editable mapping\nConverts analog control signals to digital MIDI signals",
           "desc_jp": "CV→MIDI変換モジュール\n編集可能なマッピングに対応\nアナログコントロール信号をデジタルMIDI信号へ変換"
         }
-      ],
-      "manualUrl": "https://environscape.github.io/CodingInspire/support/manual/CV2MIDI.html"
+      ]
     },
     {
       "id": "6",
@@ -249,8 +244,7 @@
           "desc_en": "Panel upgrade, circuit upgrade, LED with lamp post\nPerfect for small systems, simple and reliable",
           "desc_jp": "パネルと回路をアップグレード、LEDはライトポスト仕様\n小型システムに最適、シンプルで使いやすく信頼性の高い設計"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "7",
@@ -274,8 +268,7 @@
           "desc_en": "Four-channel input, stereo output\nChannels I/II are stereo inputs\nChannels III/IV are mono inputs\nSupports effects send and return\nOutput supports headphone output",
           "desc_jp": "4チャンネル入力、ステレオ出力\nI/IIチャンネルはステレオ入力\nIII/IVチャンネルはモノラル入力\nエフェクトセンド/リターンに対応\n出力はヘッドホン出力に対応"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "8",
@@ -299,8 +292,7 @@
           "desc_en": "2nd generation upgrade\n3 sets of 1In2Out duplicators\nIncludes default routing\nMore flexible duplication control\nDesign your performance gestures through patching",
           "desc_jp": "第2世代へアップグレード\n3組の1In2Out複製器\nデフォルトルーティングを搭載\nより柔軟な複製コントロール\nパッチングで演奏ジェスチャーを設計"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "9",
@@ -324,8 +316,7 @@
           "desc_en": "Classic filter circuit\nFeatures volts per octave\nFeatures gain overload knob\nAsymmetric clipping distortion\nFeatures filter mode gradient knob",
           "desc_jp": "クラシックなフィルター回路\nボルト/オクターブ機能を搭載\nゲインオーバーロードノブを搭載\n歪みは非対称クリッピング\nフィルターモード可変ノブを搭載"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "10",
@@ -349,8 +340,7 @@
           "desc_en": "Control signal mixing module\nSupports pan control\nMulti-input signal mixing\nCompact 2HP design",
           "desc_jp": "コントロール信号ミキシングモジュール\nパン調整に対応\nマルチ入力信号のミキシング\nコンパクトな2HP設計"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "11",
@@ -374,8 +364,7 @@
           "desc_en": "Four-channel input mixer\nStereo output\nCompact 2HP design\nPerfect for small systems",
           "desc_jp": "4チャンネル入力ミキサー\nステレオ出力\nコンパクトな2HP設計\n小型システムに最適"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "12",
@@ -399,8 +388,7 @@
           "desc_en": "MOOG DFAM dedicated sync adapter\nClock sync function\nTrigger signal processing\nAchieve multi-device synchronized performance",
           "desc_jp": "MOOG DFAM専用シンクアダプター\nクロック同期機能\nトリガー信号処理\n複数デバイスの同期演奏を実現"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "13",
@@ -436,8 +424,7 @@
           "desc_en": "White noise and pink noise output",
           "desc_jp": "ホワイトノイズとピンクノイズの出力"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "14",
@@ -461,8 +448,7 @@
           "desc_en": "Dual channel voltage-controlled amplifier\nIndependent gain control\nCV control input\nPerfect for signal amplification and modulation",
           "desc_jp": "2チャンネル電圧制御アンプ\n独立したゲインコントロール\nCVコントロール入力\n信号の増幅とモジュレーションに最適"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "15",
@@ -498,8 +484,7 @@
           "desc_en": "Generate creative rhythm patterns",
           "desc_jp": "クリエイティブなリズムパターンを生成"
         }
-      ],
-      "manualUrl": "#"
+      ]
     },
     {
       "id": "16",
@@ -523,8 +508,7 @@
           "desc_en": "Modulus8+4 is a Eurorack format dual-track sequencer module that integrates two independent CV sequencer tracks:\n- Track 1: 8 steps, Track 2: 4 steps\n- 4 Trig inputs, 2 CV outputs\n\nSupports 3 working modes:\n- next/rst mode: Regular sequencer with reset\n- next/direct mode: Adjustable step direction\n- matrix mode: Traverse a 4x3 matrix in four directions\n\nFeatures:\n- Length knob and cutting combination mode\n- Each step control knob at max outputs random level on next trigger\n- Built-in scale quantization and root note selection, over ten scales for quick switching\n- 7-octave output range",
           "desc_jp": "Modulus8+4は、2本の独立したCVシーケンストラックを統合したEurorackフォーマットのデュアルトラックシーケンサーです:\n- トラック1: 8ステップ、トラック2: 4ステップ\n- 4つのTrig入力、2つのCV出力\n\n3つの動作モードに対応:\n- next/rst mode: リセット可能な通常のシーケンサー\n- next/direct mode: ステップ方向を変更可能\n- matrix mode: 4x3マトリックスを4方向に走査\n\n機能:\n- レングスノブとカットコンビネーションモード\n- 各ステップノブを最大まで回すと、次回のトリガーでランダムレベルを出力\n- スケールクオンタイズとルート音選択を内蔵、10種類以上のスケールを素早く切り替え可能\n- 出力レンジ7オクターブ"
         }
-      ],
-      "manualUrl": "https://environscape.github.io/CodingInspire/support/manual/Modulus84_manual.html"
+      ]
     }
   ],
   "categories": [

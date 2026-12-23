@@ -856,18 +856,38 @@ nav.scrolled {
 }
 
 .manual-area {
-  text-align: center;
-  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 24px;
   background: var(--bg-card);
   border-radius: 12px;
   border: 1px solid var(--border-color);
   margin-bottom: 60px;
 }
 
-.manual-area p {
+.manual-block {
+  text-align: center;
+  padding: 20px 16px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+}
+
+.manual-block .manual-title {
   font-size: 16px;
   color: var(--text-secondary);
   margin-bottom: 16px;
+}
+
+.manual-block .manual-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.manual-block .manual-empty {
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .manual-area .btn {
@@ -1264,7 +1284,7 @@ nav.scrolled {
     <script>
         let productSlideIndex = 1;
         let currentLang = 'zh';
-        let friendLinksCache = null;
+        let supportCache = null;
 
         const translations = {
             en: {
@@ -1272,6 +1292,9 @@ nav.scrolled {
                 specs_title: 'Specifications',
                 manual_label: 'Product Manual:',
                 manual_coming: 'Manual coming soon',
+                firmware_label: 'Latest Firmware:',
+                firmware_coming: 'Firmware coming soon',
+                firmware_btn: 'Download Firmware',
                 stores_title: 'Where to Buy'
             },
             jp: {
@@ -1279,6 +1302,9 @@ nav.scrolled {
                 specs_title: '仕様',
                 manual_label: '製品マニュアル：',
                 manual_coming: 'マニュアルは近日公開',
+                firmware_label: '最新ファームウェア：',
+                firmware_coming: 'ファームウェアは近日公開',
+                firmware_btn: 'ファームウェアをダウンロード',
                 stores_title: '購入先'
             },
             zh: {
@@ -1286,6 +1312,9 @@ nav.scrolled {
                 specs_title: '规格参数',
                 manual_label: '产品手册：',
                 manual_coming: '手册即将推出',
+                firmware_label: '最新固件：',
+                firmware_coming: '固件即将推出',
+                firmware_btn: '下载固件',
                 stores_title: '购买渠道'
             }
         };
@@ -1393,15 +1422,20 @@ nav.scrolled {
             setLanguage(savedLang);
         }
 
+        async function loadSupport() {
+            if (!supportCache) {
+                const res = await fetch('data/support.json');
+                supportCache = (await res.json()).support;
+            }
+            return supportCache;
+        }
+
         async function loadFriendLinks() {
             try {
-                if (!friendLinksCache) {
-                    const res = await fetch('data/support.json');
-                    friendLinksCache = (await res.json()).support.friendLinks;
-                }
+                const support = await loadSupport();
                 const flRow = document.getElementById('friendLinksRow');
-                if (flRow && friendLinksCache) {
-                    flRow.innerHTML = friendLinksCache.map(link => {
+                if (flRow && support.friendLinks) {
+                    flRow.innerHTML = support.friendLinks.map(link => {
                         const name = tField(link, 'name');
                         return `<a href="${link.url}" target="_blank">${name}</a>`;
                     }).join('');
@@ -1510,9 +1544,10 @@ nav.scrolled {
             }
 
             try {
-                const [productRes, storesRes] = await Promise.all([
+                const [productRes, storesRes, support] = await Promise.all([
                     fetch('data/products.json'),
-                    fetch('data/stores.json')
+                    fetch('data/stores.json'),
+                    loadSupport()
                 ]);
                 const productData = await productRes.json();
                 const storesData = storesRes.ok ? await storesRes.json() : { stores: [] };
@@ -1524,7 +1559,7 @@ nav.scrolled {
                     return;
                 }
 
-                renderProduct(product, storesData.stores);
+                renderProduct(product, storesData.stores, support);
             } catch (error) {
                 console.error('Failed to load product:', error);
                 const msg = currentLang === 'zh' ? '加载失败' : 'Loading failed';
@@ -1532,7 +1567,7 @@ nav.scrolled {
             }
         }
 
-        function renderProduct(product, stores = []) {
+        function renderProduct(product, stores = [], support = null) {
             document.title = product.name + ' | Coding Inspire Modular';
             
             const featuresHtml = product.features.map(feature => `
@@ -1546,7 +1581,26 @@ nav.scrolled {
             const manualLabel = translations[currentLang].manual_label;
             const manualBtnText = currentLang === 'zh' ? '查看手册' : (currentLang === 'jp' ? 'マニュアルを見る' : 'View Manual');
             const manualComing = translations[currentLang].manual_coming;
+            const firmwareLabel = translations[currentLang].firmware_label;
+            const firmwareBtnText = translations[currentLang].firmware_btn;
+            const firmwareComing = translations[currentLang].firmware_coming;
             const storesTitle = translations[currentLang].stores_title;
+
+            // 手册与固件：通过 productId 关联 support.json，固件只取最新一版
+            const manual = support ? (support.manuals || []).find(m => String(m.productId) === String(product.id)) : null;
+            const latestFirmware = support ? (support.firmware || [])
+                .filter(f => String(f.productId) === String(product.id) && f.isLatest !== false)
+                .sort((a, b) => String(b.version || '').localeCompare(String(a.version || ''), undefined, { numeric: true }))[0] : null;
+
+            const manualHtml = manual
+                ? `<a href="${localizedManualUrl(manual.url)}" target="_blank" class="btn">${manualBtnText}</a>
+                   <div class="manual-meta">${manual.version || ''}${manual.version ? ' · ' : ''}${tField(manual, 'fileType').toUpperCase()}</div>`
+                : `<span class="manual-empty">${manualComing}</span>`;
+
+            const firmwareHtml = latestFirmware
+                ? `<a href="${latestFirmware.url}" ${latestFirmware.isExternal ? 'target="_blank"' : 'download'} class="btn">${firmwareBtnText}</a>
+                   <div class="manual-meta">${latestFirmware.version || ''}${latestFirmware.version ? ' · ' : ''}${tField(latestFirmware, 'fileType').toUpperCase()}</div>`
+                : `<span class="manual-empty">${firmwareComing}</span>`;
 
             // 渲染商店列表
             let storesHtml = '';
@@ -1617,10 +1671,14 @@ nav.scrolled {
                 </div>
 
                 <div class="manual-area">
-                    <p>${manualLabel}</p>
-                    ${product.manualUrl && product.manualUrl !== '#' ? 
-                        `<a href="${localizedManualUrl(product.manualUrl)}" target="_blank" class="btn">${manualBtnText}</a>` : 
-                        `<span style="color: var(--text-muted);">${manualComing}</span>`}
+                    <div class="manual-block">
+                        <p class="manual-title">${manualLabel}</p>
+                        ${manualHtml}
+                    </div>
+                    <div class="manual-block">
+                        <p class="manual-title">${firmwareLabel}</p>
+                        ${firmwareHtml}
+                    </div>
                 </div>
             `;
 
