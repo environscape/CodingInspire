@@ -6,111 +6,135 @@
       "subtitle": "集成式数字调制器",
       "subtitle_en": "Integrated Digital Modulator",
       "subtitle_jp": "統合型デジタルモジュレーター",
-      "description": "基于12个并列的内部调制模块与对应的参数，可自由路由模块间的调制关系以及输入输出接口",
-      "description_en": "Based on 12 parallel internal modulation modules with corresponding parameters, allowing free routing of modulation relationships between modules and input/output interfaces",
-      "description_jp": "12個の並列内部モジュレーションモジュールと対応するパラメーターを基に、モジュール間のモジュレーション関係および入出力インターフェースのルーティングを自由に設定できます",
+      "description": "基于12个并列的内部调制模块与对应的参数，可自由路由模块间的调制关系以及输入输出接口，20种内部模块类型可自由指派到任意槽位",
+      "description_en": "Based on 12 parallel internal modulation modules with corresponding parameters, allowing free routing of modulation relationships between modules and input/output interfaces; 20 internal module types can be assigned to any slot",
+      "description_jp": "12個の並列内部モジュレーションモジュールと対応するパラメーターを基に、モジュール間のモジュレーション関係および入出力インターフェースのルーティングを自由に設定できます。20種類の内部モジュールタイプを各スロットへ自由に割り当て可能",
       "image": "src/Manifold.jpg",
       "category": "digital",
       "isNew": true,
-      "specs": "128.5mm x 40.64mm\nEurorack宽度8HP\n深度约24mm\n使用10pin电源插头\n含有防反接电路\n+12v 100ma\n-12v 10ma\n基于Pico RP2040平台\n12个并列的内部调制模块与对应的参数，可自由路由模块间的调制关系以及输入输出接口\n8khz 12bit 输出电平范围:0-10V\n8khz 12bit 输入电平范围:0-10V\n\n3个Gate输入接口\n3个CV输入接口\n6个输出接口",
-      "specs_en": "128.5mm x 40.64mm\nEurorack width 8HP\nDepth approx 24mm\nUses 10pin power connector\nIncludes reverse polarity protection\n+12v 100ma\n-12v 10ma\nBased on Pico RP2040 platform\n12 parallel internal modulation modules with corresponding parameters, allowing free routing of modulation relationships between modules and input/output interfaces\n8khz 12bit output level range: 0-10V\n8khz 12bit input level range: 0-10V\n\n3x Gate input\n3x CV input\n6x Output",
-      "specs_jp": "128.5mm x 40.64mm\nEurorack幅 8HP\n奥行き 約24mm\n10pin電源コネクターを使用\n逆接続保護回路を搭載\n+12v 100ma\n-12v 10ma\nPico RP2040プラットフォームを採用\n12個の並列内部モジュレーションモジュールと対応するパラメーター、モジュール間のモジュレーション関係および入出力インターフェースのルーティングを自由に設定可能\n8khz 12bit 出力レベル範囲: 0-10V\n8khz 12bit 入力レベル範囲: 0-10V\n\n3x Gate入力\n3x CV入力\n6x 出力",
+      "specs": "128.5mm x 40.64mm\nEurorack宽度8HP\n深度约24mm\n使用10pin电源插头\n含有防反接电路\n+12v 100ma\n-12v 10ma\n基于Pico RP2040平台\n12个并列的内部调制模块与对应的参数，可自由路由模块间的调制关系以及输入输出接口\n20种内部模块类型可自由指派\n8khz 12bit 输出电平范围:0-10V\n8khz 12bit 输入电平范围:0-10V\n\n3个Gate输入接口\n3个CV输入接口\n6个输出接口",
+      "specs_en": "128.5mm x 40.64mm\nEurorack width 8HP\nDepth approx 24mm\nUses 10pin power connector\nIncludes reverse polarity protection\n+12v 100ma\n-12v 10ma\nBased on Pico RP2040 platform\n12 parallel internal modulation modules with corresponding parameters, allowing free routing of modulation relationships between modules and input/output interfaces\n20 internal module types freely assignable\n8khz 12bit output level range: 0-10V\n8khz 12bit input level range: 0-10V\n\n3x Gate input\n3x CV input\n6x Output",
+      "specs_jp": "128.5mm x 40.64mm\nEurorack幅 8HP\n奥行き 約24mm\n10pin電源コネクターを使用\n逆接続保護回路を搭載\n+12v 100ma\n-12v 10ma\nPico RP2040プラットフォームを採用\n12個の並列内部モジュレーションモジュールと対応するパラメーター、モジュール間のモジュレーション関係および入出力インターフェースのルーティングを自由に設定可能\n20種類の内部モジュールタイプを自由に割り当て可能\n8khz 12bit 出力レベル範囲: 0-10V\n8khz 12bit 入力レベル範囲: 0-10V\n\n3x Gate入力\n3x CV入力\n6x 出力",
       "features": [
         {
           "name": "LFO",
-          "desc": "低频振荡器，震荡范围0.1-20hz，支持五种波形选择",
-          "desc_en": "Low-frequency oscillator with 0.1-20hz range, supporting five waveform selections",
-          "desc_jp": "0.1〜20hzの範囲を持つ低周波発振器で、5種類の波形から選択できます"
+          "desc": "低频振荡器，震荡范围0.1-20Hz，支持正弦波、三角波、方波、下降锯齿波、上升锯齿波五种波形",
+          "desc_en": "Low-frequency oscillator with a 0.1-20Hz range and five waveforms: sine, triangle, square, falling sawtooth, rising sawtooth",
+          "desc_jp": "ローフリーケンシーオシレーター。発振範囲0.1-20Hz、サイン波・三角波・矩形波・下降ノコギリ波・上昇ノコギリ波の5波形"
         },
         {
-          "name": "EG",
-          "desc": "包络发生器，可压控Decay与Release参数",
-          "desc_en": "Envelope generator with voltage-controlled Decay and Release parameters",
-          "desc_jp": "DecayとReleaseパラメーターを電圧制御できるエンベロープジェネレーター"
+          "name": "ASR",
+          "desc": "包络发生器，Attk启动时间1ms-2s，Sustain保持电平0-100%，Decay与Release可由CV压控",
+          "desc_en": "Envelope generator with 1ms-2s attack, 0-100% sustain level, and voltage-controlled Decay & Release",
+          "desc_jp": "エンベロープジェネレーター。Attk 1ms-2s、Sustain 0-100%、DecayとReleaseはCVで電圧制御可能"
         },
         {
           "name": "CLKDIV",
-          "desc": "时钟分频器，支持1-16分频及2的n次方分频模式",
-          "desc_en": "Clock divider supporting 1-16 division and 2^n division modes",
-          "desc_jp": "1〜16分周と2のn乗分周モードに対応したクロックディバイダー"
+          "desc": "时钟分频器，可使用1-16之间的任意分频数值，也可使用2的n次方分频",
+          "desc_en": "Clock divider supporting any division value from 1 to 16, or powers-of-two division",
+          "desc_jp": "クロックディバイダー。1-16の任意の分周値、または2のn乗分周を使用可能"
         },
         {
-          "name": "Logic",
-          "desc": "逻辑模块，支持AND、OR、NOT、YES四种逻辑运算",
-          "desc_en": "Logic module supporting AND, OR, NOT, YES operations",
-          "desc_jp": "AND、OR、NOT、YESの4種類の論理演算に対応したロジックモジュール"
+          "name": "LOGIC",
+          "desc": "逻辑模块，In1/In2以2.5V为True/False判定，包含AND、OR、NOT、YES四种逻辑运算",
+          "desc_en": "Logic module evaluating In1/In2 against a 2.5V True/False threshold, with AND, OR, NOT and YES operations",
+          "desc_jp": "ロジックモジュール。In1/In2を2.5VのTrue/Falseしきい値で判定し、AND・OR・NOT・YESの4種類の論理演算を搭載"
         },
         {
-          "name": "SNH",
-          "desc": "采样保持模块，整合平滑器以及突变器功能",
-          "desc_en": "Sample & hold module with integrated smoother and shaper",
-          "desc_jp": "スムーザーとシェイパー機能を統合したサンプル&ホールドモジュール"
+          "name": "S&H",
+          "desc": "采样保持模块，Trig采样Sign电平并保持至下次触发，整合Smooth平滑器与Jitter突变器",
+          "desc_en": "Sample & hold module: Trig samples the Sign level and holds it until the next trigger, with integrated Smooth and Jitter stages",
+          "desc_jp": "サンプル＆ホールドモジュール。TrigでSignのレベルを取得し次のトリガーまで保持、SmoothスムーザーとJitterジッターを統合"
         },
         {
-          "name": "RNDOM",
-          "desc": "随机模块，支持概率触发、随机电平、随机故障方波、随机噪音",
-          "desc_en": "Random module supporting probability trigger, random voltage, random glitch square wave, random noise",
-          "desc_jp": "確率トリガー、ランダム電圧、ランダムグリッチ矩形波、ランダムノイズに対応したランダムモジュール"
+          "name": "RANDOM",
+          "desc": "随机模块，五种模式：Gate概率触发、RndCV随机电平、Hold随机长度脉冲、Bin随机故障方波、Noise随机噪音，各模式均可控制程度",
+          "desc_en": "Random module with five modes: Gate probability trigger, RndCV random level, Hold random-length pulse, Bin random glitch square wave, Noise random noise, each with amount control",
+          "desc_jp": "ランダムモジュール。Gate確率トリガー、RndCVランダムレベル、Holdランダム長パルス、Binランダム故障矩形波、Noiseランダムノイズの5モードで、各モードとも程度を制御可能"
         },
         {
-          "name": "SEQ",
-          "desc": "生成式CV音序器，根据最大/最小电平与步进长度生成音序",
-          "desc_en": "Generative CV sequencer that generates sequences based on max/min voltage and step length",
-          "desc_jp": "最大/最小電圧とステップ長に基づいてシーケンスを生成するジェネラティブCVシーケンサー"
+          "name": "DELAY",
+          "desc": "门限延迟模块（非音频延迟），延迟时间10ms-5s或与输入周期同步，重复1-10次且幅度线性衰减，最多同时跟踪8个触发",
+          "desc_en": "Trigger delay module (not an audio delay): 10ms-5s free delay or synced to the input period, 1-10 repeats with linearly decaying amplitude, tracks up to 8 triggers at once",
+          "desc_jp": "トリガーディレイモジュール（オーディオディレイではありません）。10ms-5sまたは入力周期同期の遅延、1-10回リピートで振幅が直線的に減衰、最大8トリガーを同時追跡"
         },
         {
-          "name": "Eucld",
-          "desc": "欧几里得音序器，支持偏移、步长、触发步进数参数",
-          "desc_en": "Euclidean sequencer supporting offset, step length, and trigger step count parameters",
-          "desc_jp": "オフセット、ステップ長、トリガーステップ数のパラメーターを備えたユークリッドシーケンサー"
+          "name": "GENSEQ",
+          "desc": "生成式CV音序器，根据最小/最大电平范围与1-16步长生成音序，改变范围参数即重新生成",
+          "desc_en": "Generative CV sequencer building a sequence from min/max level ranges and 1-16 steps; changing a range parameter regenerates it",
+          "desc_jp": "ジェネレーティブCVシーケンサー。最小/最大レベル範囲と1-16ステップ数からシーケンスを生成し、範囲パラメータを変えると再生成"
+        },
+        {
+          "name": "EUCLD",
+          "desc": "欧几里得音序器，Shift偏移、Active触发步进数（0-Steps）、Steps 2-16步长",
+          "desc_en": "Euclidean sequencer with Shift offset, Active trigger count (0-Steps) and 2-16 steps",
+          "desc_jp": "ユークリッドシーケンサー。Shiftオフセット、Activeトリガーステップ数（0-Steps）、Steps 2-16ステップ"
+        },
+        {
+          "name": "RNDSKP",
+          "desc": "随机跳跃音序器，7种模式：CLKDIV分频、FILL8/FILL7填充、POW2/ANY随机生成、MUTAT突变、SKIP跳过",
+          "desc_en": "Random-skip sequencer with 7 modes: CLKDIV division, FILL8/FILL7 fill, POW2/ANY random generation, MUTAT mutation, SKIP skip",
+          "desc_jp": "ランダムスキップシーケンサー。CLKDIV分周、FILL8/FILL7フィル、POW2/ANYランダム生成、MUTATミューテーション、SKIPスキップの7モード"
+        },
+        {
+          "name": "BEATI",
+          "desc": "（实验功能）比特节奏音序器，通过P1/P2两个参数的二进制位生成节奏，步长1-16可调",
+          "desc_en": "(Experimental) Binary rhythm sequencer generating patterns from the binary bits of the P1/P2 parameters, with 1-16 adjustable steps",
+          "desc_jp": "（実験機能）バイナリリズムシーケンサー。P1/P2の2進ビットからリズムを生成し、ステップ数は1-16で調整可能"
         },
         {
           "name": "ARP",
-          "desc": "琶音器，支持多种和弦类型与琶音模式",
-          "desc_en": "Arpeggiator supporting multiple chord types and arpeggio patterns",
-          "desc_jp": "複数のコードタイプとアルペジオパターンに対応したアルペジエーター"
+          "desc": "琶音器，Chord选择和弦类型，Mode包含Up/Down/Up&Down/Random，Oct 1-4个八度，V/OCT作为和弦根音",
+          "desc_en": "Arpeggiator with selectable chord type, Up/Down/Up&Down/Random modes and 1-4 octave range, tracking V/OCT as the chord root",
+          "desc_jp": "アルペジエーター。Chordでコードタイプ、ModeはUp/Down/Up&Down/Random、Oct 1-4オクターブ、V/OCTをコードのルート音として使用"
         },
         {
-          "name": "Beati",
-          "desc": "比特节奏音序器，通过二进制位生成节奏模式",
-          "desc_en": "Bit rhythm sequencer that generates rhythm patterns through binary bits",
-          "desc_jp": "2進ビットによってリズムパターンを生成するビットリズムシーケンサー"
-        },
-        {
-          "name": "MIX",
-          "desc": "混合器，支持两个输入信号混合及独立增益控制",
-          "desc_en": "Mixer supporting two input signal mixing with independent gain control",
-          "desc_jp": "2つの入力信号のミックスと独立したゲインコントロールに対応したミキサー"
-        },
-        {
-          "name": "FADER",
-          "desc": "比例推子，实现两个输入信号的平滑过渡渐变",
-          "desc_en": "Proportional fader for smooth crossfade between two input signals",
-          "desc_jp": "2つの入力信号を滑らかにクロスフェードするプロポーショナルフェーダー"
+          "name": "MIXER",
+          "desc": "混合器，两路输入各带0-2倍增益，另有Master总输出增益",
+          "desc_en": "Mixer with 0-2x gain on each of the two inputs plus a master output gain",
+          "desc_jp": "ミキサー。2入力それぞれ0-2倍のゲインと、Master出力ゲインを搭載"
         },
         {
           "name": "VCA",
-          "desc": "压控放大器，用于处理CV信号之间的关系",
-          "desc_en": "Voltage-controlled amplifier for processing relationships between CV signals",
-          "desc_jp": "CV信号間の関係を処理する電圧制御アンプ"
+          "desc": "压控放大器，用于处理CV之间的关系，Offset偏置与Atten衰减可调",
+          "desc_en": "Voltage-controlled amplifier for shaping relationships between CVs, with adjustable Offset bias and Atten attenuation",
+          "desc_jp": "電圧制御アンプ。CV同士の関係を処理するためのもので、OffsetオフセットとAtten減衰を調整可能"
         },
         {
-          "name": "Invert",
-          "desc": "信号反向器，可控制信号反转程度",
-          "desc_en": "Signal inverter with controllable inversion degree",
-          "desc_jp": "反転量をコントロールできる信号インバーター"
+          "name": "FADER",
+          "desc": "比例推子，两路输入各带增益，Cross控制两路信号之间的平滑过渡渐变",
+          "desc_en": "Crossfader with gain per input and a Cross control for smooth blending between the two signals",
+          "desc_jp": "クロスフェーダー。各入力のゲインと、Crossで2信号間を滑らかにクロスフェード"
         },
         {
-          "name": "Qunt",
-          "desc": "量化器，支持多种音阶类型与根音设置",
-          "desc_en": "Quantizer supporting multiple scale types and root note settings",
-          "desc_jp": "複数のスケールタイプとルート音設定に対応したクオンタイザー"
+          "name": "INVERT",
+          "desc": "信号反向器，将输入映射为0-4095数值后由Amt控制反向程度",
+          "desc_en": "Signal inverter that maps the input to a 0-4095 value and inverts it by the Amt amount",
+          "desc_jp": "インバーター。入力を0-4095の値に変換し、Amtで反転量を制御"
         },
         {
-          "name": "OVERFL",
-          "desc": "堆栈溢出模块，适合制作故障效果",
-          "desc_en": "Stack overflow module, perfect for glitch effects",
-          "desc_jp": "グリッチエフェクトの制作に最適なスタックオーバーフローモジュール"
+          "name": "CMP",
+          "desc": "比大小模块，两路输入各带0-2倍增益，6种模式输出较小值、较大值，或差值小于阈值(8/16/32/64 LSB)时输出中间值",
+          "desc_en": "Comparator with 0-2x gain per input and 6 modes: output the smaller value, the larger value, or the midpoint when the difference is below a threshold (8/16/32/64 LSB)",
+          "desc_jp": "比較器。各入力0-2倍ゲイン、6モードで小さい値・大きい値、または差がしきい値（8/16/32/64 LSB）未満のとき中間値を出力"
+        },
+        {
+          "name": "FOLD",
+          "desc": "波形折叠模块，三种算法：OVERFL取余折叠、WFOLD三角波折返、CURVE曲线塑形（6种曲线），适合故障与音色变形",
+          "desc_en": "Wave-folding module with three algorithms: OVERFL modulo folding, WFOLD triangle fold and CURVE shaping (6 curves), ideal for glitch and timbre deformation",
+          "desc_jp": "波形フォールドモジュール。OVERFL剰余フォールド、WFOLD三角波フォールド、CURVEカーブシェイピング（6種）の3アルゴリズムを搭載し、グリッチや音色変形に最適"
+        },
+        {
+          "name": "QUANT",
+          "desc": "量化器，Root根音与12种音阶可选，输出可做±12半音偏置",
+          "desc_en": "Quantizer with selectable root note and 12 scale types, plus ±12 semitone output offset",
+          "desc_jp": "クァンタイザー。Rootルート音と12種類のスケールを選択でき、出力に±12半音のオフセットが可能"
+        },
+        {
+          "name": "TIMER",
+          "desc": "节拍器，按BPM 50-180输出十六分音符时钟，8种拍号可选，支持Gate或手动控制启停，RST复位到第一小节第一拍",
+          "desc_en": "Metronome outputting sixteenth-note clocks at 50-180 BPM with 8 time signatures, Gate or manual start/stop, and RST to bar 1 beat 1",
+          "desc_jp": "メトロノーム。BPM 50-180で16分音符クロックを出力、8種類の拍子、Gateまたは手動による start/stop、RSTで第1小節第1拍へリセット"
         }
       ]
     },
@@ -135,6 +159,54 @@
           "desc": "可编程模块合成器 Eurorack\n适合搭配鼓机、音序器、带midi接口的控制键盘\n10秒未收到midi信号自动切换到概率模式\n固件版本v4.1",
           "desc_en": "Programmable Eurorack module synthesizer\nPerfect for pairing with drum machines, sequencers, and MIDI-equipped control keyboards\nAutomatically switches to probability mode after 10 seconds of no MIDI signal\nFirmware version v4.1",
           "desc_jp": "プログラマブルなEurorackモジュラーシンセサイザーモジュール\nドラムマシン、シーケンサー、MIDI付きコントロールキーボードとの組み合わせに最適\nMIDI信号を10秒間受信しないと自動的に確率モードへ切り替え\nファームウェアバージョン v4.1"
+        },
+        {
+          "name": "Mode / Channel Switching",
+          "name_en": "Mode / Channel Switching",
+          "name_jp": "モード切替 / ベースチャンネル切替",
+          "desc": "模式切换：使用 CC10\n基础通道切换：使用 CC25",
+          "desc_en": "Mode switching: use CC10\nBase channel switching: use CC25",
+          "desc_jp": "モード切替：CC10 を使用\nベースチャンネル切替：CC25 を使用"
+        },
+        {
+          "name": "Mode 1 · Dual-mono (CH1-CH2)",
+          "name_en": "Mode 1 · Dual-mono (CH1-CH2)",
+          "name_jp": "モード1 · デュアルモノ（CH1-CH2）",
+          "desc": "Clk：MIDI 时钟（CC24 调节分频）\nVoct1：CH1 音高 → VOCT\nGate1：CH1 音符开 → Gate\nVel1：CH1 力度 → CV\nVoct2：CH2 音高 → VOCT\nGate2：CH2 音符开 → Gate\nVel2：CH2 力度 → CV\nMod：Mod Wheel（CC1）→ CV",
+          "desc_en": "Clk: MIDI clock (CC24 rate)\nVoct1: ch1 pitch -> VOCT\nGate1: ch1 note On -> gate\nVel1: ch1 velocity -> CV\nVoct2: ch2 pitch -> VOCT\nGate2: ch2 note On -> gate\nVel2: ch2 velocity -> CV\nMod: ModWheel (CC1) -> CV",
+          "desc_jp": "Clk：MIDIクロック（CC24で分周）\nVoct1：CH1ピッチ → VOCT\nGate1：CH1ノートオン → Gate\nVel1：CH1ベロシティ → CV\nVoct2：CH2ピッチ → VOCT\nGate2：CH2ノートオン → Gate\nVel2：CH2ベロシティ → CV\nMod：Mod Wheel（CC1）→ CV"
+        },
+        {
+          "name": "Mode 2 · Duophonic (CH1)",
+          "name_en": "Mode 2 · Duophonic (CH1)",
+          "name_jp": "モード2 · デュオフォニック（CH1）",
+          "desc": "Clk：MIDI 时钟\nVoct1：声部1 音高 → VOCT\nGate1：声部1 音符开 → Gate\nVel1：声部1 力度 → CV\nVoct2：声部2 音高 → VOCT\nGate2：声部2 音符开 → Gate\nVel2：声部2 力度 → CV\nMod：Mod Wheel（CC1）→ CV",
+          "desc_en": "Clk: MIDI clock\nVoct1: voice1 pitch -> VOCT\nGate1: voice1 note On -> gate\nVel1: voice1 velocity -> CV\nVoct2: voice2 pitch -> VOCT\nGate2: voice2 note On -> gate\nVel2: voice2 velocity -> CV\nMod: ModWheel (CC1) -> CV",
+          "desc_jp": "Clk：MIDIクロック\nVoct1：ボイス1ピッチ → VOCT\nGate1：ボイス1ノートオン → Gate\nVel1：ボイス1ベロシティ → CV\nVoct2：ボイス2ピッチ → VOCT\nGate2：ボイス2ノートオン → Gate\nVel2：ボイス2ベロシティ → CV\nMod：Mod Wheel（CC1）→ CV"
+        },
+        {
+          "name": "Mode 3 · Multi-channel Gate (CH1-CH7)",
+          "name_en": "Mode 3 · Multi-channel Gate (CH1-CH7)",
+          "name_jp": "モード3 · マルチチャンネルゲート（CH1-CH7）",
+          "desc": "Clk：MIDI 时钟\nVoct1：CH1 音符 → Gate\nGate1：CH2 音符 → Gate\nVel1：CH3 音符 → Gate\nVoct2：CH4 音符 → Gate\nGate2：CH5 音符 → Gate\nVel2：CH6 音符 → Gate\nMod：CH7 音符 → Gate",
+          "desc_en": "Clk: MIDI clock\nVoct1: ch1 note -> gate\nGate1: ch2 note -> gate\nVel1: ch3 note -> gate\nVoct2: ch4 note -> gate\nGate2: ch5 note -> gate\nVel2: ch6 note -> gate\nMod: ch7 note -> gate",
+          "desc_jp": "Clk：MIDIクロック\nVoct1：CH1ノート → Gate\nGate1：CH2ノート → Gate\nVel1：CH3ノート → Gate\nVoct2：CH4ノート → Gate\nGate2：CH5ノート → Gate\nVel2：CH6ノート → Gate\nMod：CH7ノート → Gate"
+        },
+        {
+          "name": "Mode 4 · Note-name Gate (CH1)",
+          "name_en": "Mode 4 · Note-name Gate (CH1)",
+          "name_jp": "モード4 · 音名ゲート（CH1）",
+          "desc": "Clk：MIDI 时钟\nVoct1：C 音 → Gate\nGate1：D 音 → Gate\nVel1：E 音 → Gate\nVoct2：F 音 → Gate\nGate2：G 音 → Gate\nVel2：A 音 → Gate\nMod：B 音 → Gate",
+          "desc_en": "Clk: MIDI clock\nVoct1: C note -> gate\nGate1: D note -> gate\nVel1: E note -> gate\nVoct2: F note -> gate\nGate2: G note -> gate\nVel2: A note -> gate\nMod: B note -> gate",
+          "desc_jp": "Clk：MIDIクロック\nVoct1：C音 → Gate\nGate1：D音 → Gate\nVel1：E音 → Gate\nVoct2：F音 → Gate\nGate2：G音 → Gate\nVel2：A音 → Gate\nMod：B音 → Gate"
+        },
+        {
+          "name": "Probability Mode (entered automatically after 10s without MIDI input)",
+          "name_en": "Probability Mode (entered automatically after 10s without MIDI input)",
+          "name_jp": "確率モード（MIDI入力が10秒間ない場合に自動移行）",
+          "desc": "Clk：Gate 输入（外部触发）\nVoct1：触发脉冲（高电平后立即归零）\nGate1：75% 概率 Gate\nVel1：50% 概率 Gate\nVoct2：25% 概率 Gate\nGate2：12.5% 概率 Gate\nVel2：随机长度 Gate（1-4095 ms）\nMod：随机电压",
+          "desc_en": "Clk: gate input (external trigger)\nVoct1: trigger pulse (high then instantly low)\nGate1: 75% chance gate\nVel1: 50% chance gate\nVoct2: 25% chance gate\nGate2: 12.5% chance gate\nVel2: random-length gate (1-4095 ms)\nMod: random voltage",
+          "desc_jp": "Clk：ゲート入力（外部トリガー）\nVoct1：トリガーパルス（High後すぐにLow）\nGate1：75%の確率でゲート\nVel1：50%の確率でゲート\nVoct2：25%の確率でゲート\nGate2：12.5%の確率でゲート\nVel2：ランダム長ゲート（1-4095 ms）\nMod：ランダム電圧"
         }
       ]
     },
