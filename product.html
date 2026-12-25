@@ -49,7 +49,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: 'Candara', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -1225,7 +1225,19 @@ nav.scrolled {
   .product-details-title {
     font-size: 24px;
   }
-}</style>
+}
+
+/* 字体实验：仅模块名与顶部导航使用 Candara Light Italic，其余文字保持直立 */
+.product-title,
+.product-details-title,
+.nav-links a,
+.lang-toggle,
+.lang-menu button {
+  font-family: "Candara Light", Candara, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+}
+</style>
 </head>
 <body>
     <nav>
